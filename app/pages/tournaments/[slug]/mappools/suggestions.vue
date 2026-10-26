@@ -79,7 +79,8 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
         </SelectContent>
       </Select>
       <Button size="sm" @click="configOpen = true">
-        {{ mappoolData ? "Edit mappool" : "Configure mappool" }}
+        <Icon name="fa7-solid:gear" />
+        {{ mappoolData ? "Mappool configuration" : "Configure mappool" }}
       </Button>
     </div>
     <template v-if="mappool.status === 'success'">
@@ -108,7 +109,9 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
     <Dialog v-model:open="configOpen">
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{{ editingMappool ? "Edit mappool" : "Configure mappool" }}</DialogTitle>
+          <DialogTitle>{{
+            editingMappool ? "Mappool configuration" : "Configure mappool"
+          }}</DialogTitle>
           <DialogDescription>Named slots with the number of maps in each.</DialogDescription>
         </DialogHeader>
         <TournamentMappoolsMappoolForm
