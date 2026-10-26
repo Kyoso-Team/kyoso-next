@@ -20,8 +20,8 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
     const result = await db
       .update(tournamentRounds)
       .set({
-        ...body,
-        mappoolSlots: body.mappoolSlots,
+        name: body.name,
+        config: body.config,
       })
       .where(
         and(eq(tournamentRounds.id, roundId), eq(tournamentRounds.tournamentId, tournament.id)),

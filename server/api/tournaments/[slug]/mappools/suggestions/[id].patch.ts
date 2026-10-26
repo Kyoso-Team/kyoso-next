@@ -46,6 +46,44 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
 
   const { existingSuggestion } = await checkSuggestion(suggestion, session);
 
+  const mappool = await db.query.tournamentMappool.findFirst({
+    where: {
+      id: existingSuggestion.tournamentMappoolId,
+    },
+  });
+
+  if (!mappool) {
+    throw createError({
+      status: 404,
+      message: "Mappool not found",
+    });
+  }
+
+  if (mappool.releasedAt) {
+    throw createError({
+      status: 409,
+      message: "Mappool is published and read-only",
+    });
+  }
+
+  if (body.slot) {
+    const poolSlot = mappool.mappoolSlots.find((candidate) => candidate.name === body.slot);
+
+    if (!poolSlot) {
+      throw createError({
+        status: 400,
+        message: `Unknown slot "${body.slot}"`,
+      });
+    }
+
+    if (body.position && (body.position < 1 || body.position > poolSlot.count)) {
+      throw createError({
+        status: 400,
+        message: `Position ${body.position} is out of range for slot "${poolSlot.name}" (1-${poolSlot.count})`,
+      });
+    }
+  }
+
   const affectedIds: number[] = [];
 
   const updatedRows = await db.transaction(async (tx) => {
@@ -54,7 +92,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
         where: {
           slot: body.slot,
           position: body.position,
-          roundId: existingSuggestion.roundId,
+          tournamentMappoolId: existingSuggestion.tournamentMappoolId,
           id: {
             NOT: {
               eq: existingSuggestion.id,

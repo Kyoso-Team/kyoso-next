@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import type { badges } from "~~/server/database/schema";
 
 import { type BWSSettings } from "../validation/tournament";
@@ -11,7 +10,11 @@ export const getEligibleBadges = (
 ) => {
   const filteredBadges = badges.filter((b) => b.isBwsEligible);
   if (!year) return filteredBadges;
-  return filteredBadges.filter((b) => dayjs(b.awardedAt).year() <= year);
+  return filteredBadges.filter(
+    (b) =>
+      Temporal.Instant.fromEpochMilliseconds(b.awardedAt.getTime()).toZonedDateTimeISO("UTC")
+        .year <= year,
+  );
 };
 
 export const calculateBws = ({

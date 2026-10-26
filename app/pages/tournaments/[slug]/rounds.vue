@@ -98,11 +98,6 @@ const handleDelete = async () => {
                   {{ configSummary(round.config).join(" • ") }}
                 </span>
               </div>
-              <div class="flex flex-wrap gap-1.5 text-xs">
-                <span class="capitalize">
-                  {{ round.mappoolSlots.map((slot) => `${slot.count}${slot.name}`).join(" • ") }}
-                </span>
-              </div>
             </div>
             <Button variant="ghost" size="icon-sm" @click="openEdit(round)" title="Edit round">
               <Icon size="16" name="fa7-solid:gear" />
@@ -143,7 +138,13 @@ const handleDelete = async () => {
           @submit="handleSubmit"
         >
           <template v-if="editing" #footer-left>
-            <Button variant="destructive" size="sm" :disabled="isDeleting" @click="handleDelete">
+            <Button
+              variant="destructive"
+              size="sm"
+              type="button"
+              :disabled="isDeleting"
+              @click="handleDelete"
+            >
               <Icon name="lucide:trash-2" />
               Delete
             </Button>

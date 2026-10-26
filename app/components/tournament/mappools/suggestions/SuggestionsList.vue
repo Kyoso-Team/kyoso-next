@@ -12,6 +12,7 @@ import SuggestionHeader from "./SuggestionsHeader.vue";
 
 const props = defineProps<{
   roundId: number;
+  mappoolId: number;
   mappoolSlots: { name: string; count: number }[];
   mappoolSuggestions: MappoolSuggestions;
 }>();
@@ -46,7 +47,11 @@ const cancelAddingSuggestion = () => {
 
 const submitSuggestion = async () => {
   if (!suggestedBeatmapId.value) return;
-  await addSuggestion({ beatmapId: suggestedBeatmapId.value, roundId: props.roundId }).then(() => {
+  await addSuggestion({
+    beatmapId: suggestedBeatmapId.value,
+    roundId: props.roundId,
+    tournamentMappoolId: props.mappoolId,
+  }).then(() => {
     cancelAddingSuggestion();
   });
 };
@@ -178,6 +183,7 @@ const openSheet = ref(false);
                 :slot="mappoolSlot.name"
                 :position="slotNumber"
                 :round-id="roundId"
+                :mappool-id="mappoolId"
               />
             </div>
           </div>

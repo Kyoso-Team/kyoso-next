@@ -23,6 +23,7 @@ export const mapppoolSuggestionsQuery = defineQueryOptions(
   }),
 );
 
-export type MappoolSuggestions = Awaited<
+export type MappoolResponse = Awaited<
   ReturnType<ReturnType<typeof mapppoolSuggestionsQuery>["query"]>
 >;
+export type MappoolSuggestions = MappoolResponse["entries"];

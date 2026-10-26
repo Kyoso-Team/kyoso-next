@@ -14,6 +14,7 @@ const props = defineProps<{
   slot: string;
   position: number;
   roundId: number;
+  mappoolId: number;
   suggestion: MappoolSuggestions[number] | undefined;
 }>();
 
@@ -54,6 +55,7 @@ const submitSuggestion = async () => {
   await addSuggestion({
     beatmapId: suggestedBeatmapId.value,
     roundId: props.roundId,
+    tournamentMappoolId: props.mappoolId,
     slot: props.slot,
     position: props.position,
   }).then(() => {
@@ -76,7 +78,7 @@ const handleDrop = (val: { suggestionId: number; roundId: number }) => {
 const handleModChange = (modBits: number) => {
   if (!props.suggestion) return;
   update({
-    roundId: props.suggestion.roundId,
+    roundId: props.roundId,
     suggestionId: props.suggestion.id,
     body: {
       modBits,
@@ -87,7 +89,7 @@ const handleModChange = (modBits: number) => {
 const handleFmToggle = () => {
   if (!props.suggestion) return;
   update({
-    roundId: props.suggestion.roundId,
+    roundId: props.roundId,
     suggestionId: props.suggestion.id,
     body: {
       isFm: !props.suggestion.isFm,
@@ -98,7 +100,7 @@ const handleFmToggle = () => {
 const savePoolingNote = () => {
   if (!props.suggestion || !poolingNoteChanged.value) return;
   update({
-    roundId: props.suggestion.roundId,
+    roundId: props.roundId,
     suggestionId: props.suggestion.id,
     body: {
       poolingNote: poolingNote.value,
@@ -109,7 +111,7 @@ const savePoolingNote = () => {
 const clearSuggestion = () => {
   if (!props.suggestion) return;
   update({
-    roundId: props.suggestion.roundId,
+    roundId: props.roundId,
     suggestionId: props.suggestion.id,
     body: {
       position: null,

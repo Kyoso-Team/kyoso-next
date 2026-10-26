@@ -375,7 +375,6 @@ export const tournamentRounds = snakeCase.table(
       .references(() => tournaments.id, { onDelete: "cascade" }),
     name: t.text().notNull(),
     config: t.jsonb().$type<TournamentRoundConfig>(),
-    mappoolSlots: t.jsonb().array().$type<{ name: string; count: number }>(),
     ...timestampColumns(),
   }),
   (t) => [
@@ -423,14 +422,25 @@ export const osuBeatmapFile = snakeCase.table("osu_beatmap_file", (t) => ({
   fileContents: t.text().notNull(),
 }));
 
+export const tournamentMappool = snakeCase.table("tournament_mappool", (t) => ({
+  id: t.integer().primaryKey().generatedAlwaysAsIdentity(),
+  roundId: t
+    .integer()
+    .notNull()
+    .references(() => tournamentRounds.id),
+  mappoolSlots: t.jsonb().array().$type<{ name: string; count: number }>().notNull(),
+  finalizedAt: t.timestamp(timestampConfig),
+  releasedAt: t.timestamp(timestampConfig),
+}));
+
 export const tournamentMappoolEntry = snakeCase.table(
   "tournament_mappool_entry",
   (t) => ({
     id: t.integer().primaryKey().generatedAlwaysAsIdentity(),
-    roundId: t
+    tournamentMappoolId: t
       .integer()
       .notNull()
-      .references(() => tournamentRounds.id),
+      .references(() => tournamentMappool.id),
     beatmapId: t
       .integer()
       .notNull()
@@ -454,8 +464,12 @@ export const tournamentMappoolEntry = snakeCase.table(
     winCondition: WinConditionEnum().notNull().default("scoreV2"),
   }),
   (t) => [
-    uniqueIndex("udx_tournament_mappool_entry_beatmap_id").on(t.roundId, t.beatmapId),
-    uniqueIndex("udx_tournament_mappool_entry_slot_position").on(t.roundId, t.slot, t.position),
+    uniqueIndex("udx_tournament_mappool_entry_beatmap_id").on(t.tournamentMappoolId, t.beatmapId),
+    uniqueIndex("udx_tournament_mappool_entry_slot_position").on(
+      t.tournamentMappoolId,
+      t.slot,
+      t.position,
+    ),
   ],
 );
 export type MappoolEntry = typeof tournamentMappoolEntry.$inferSelect;

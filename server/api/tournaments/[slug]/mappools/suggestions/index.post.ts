@@ -89,9 +89,50 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
 
   const mappoolEntry = v.parse(mappoolEntryCreateSchema, payload);
 
+  const mappool = await db.query.tournamentMappool.findFirst({
+    where: {
+      id: mappoolEntry.tournamentMappoolId,
+    },
+  });
+
+  if (!mappool) {
+    throw createError({
+      status: 404,
+      message: "Mappool not found",
+    });
+  }
+
+  if (mappool.releasedAt) {
+    throw createError({
+      status: 409,
+      message: "Mappool is published and read-only",
+    });
+  }
+
+  if (mappoolEntry.slot) {
+    const poolSlot = mappool.mappoolSlots.find((candidate) => candidate.name === mappoolEntry.slot);
+
+    if (!poolSlot) {
+      throw createError({
+        status: 400,
+        message: `Unknown slot "${mappoolEntry.slot}"`,
+      });
+    }
+
+    if (
+      mappoolEntry.position &&
+      (mappoolEntry.position < 1 || mappoolEntry.position > poolSlot.count)
+    ) {
+      throw createError({
+        status: 400,
+        message: `Position ${mappoolEntry.position} is out of range for slot "${poolSlot.name}" (1-${poolSlot.count})`,
+      });
+    }
+  }
+
   const existingMappoolEntry = await db.query.tournamentMappoolEntry.findFirst({
     where: {
-      roundId: mappoolEntry.roundId,
+      tournamentMappoolId: mappool.id,
       beatmap: {
         beatmapId: mappoolEntry.beatmapId,
       },

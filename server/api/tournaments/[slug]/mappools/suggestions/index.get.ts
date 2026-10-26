@@ -11,12 +11,22 @@ export default defineProtectedTournamentHandler(async (event, { tournament }) =>
   const queryParams = await getValidatedQuery(event, (query) => v.parse(queryParamsSchema, query));
 
   if (!queryParams.roundId && !tournament.activeRound) {
-    return [];
+    return { mappool: null, entries: [] };
   }
 
-  const mappoolEntries = await db.query.tournamentMappoolEntry.findMany({
+  const mappool = await db.query.tournamentMappool.findFirst({
     where: {
-      roundId: queryParams.roundId ?? tournament.activeRound?.id,
+      roundId: queryParams.roundId ?? tournament.activeRound!.id,
+    },
+  });
+
+  if (!mappool) {
+    return { mappool: null, entries: [] };
+  }
+
+  const entries = await db.query.tournamentMappoolEntry.findMany({
+    where: {
+      tournamentMappoolId: mappool.id,
     },
     with: {
       beatmap: true,
@@ -32,15 +42,5 @@ export default defineProtectedTournamentHandler(async (event, { tournament }) =>
     },
   });
 
-  mappoolEntries.map((entry) => {
-    return {
-      ...entry,
-      beatmap: {
-        ...entry.beatmap,
-        ...entry.statOverrides,
-      },
-    };
-  });
-
-  return mappoolEntries;
+  return { mappool, entries };
 });

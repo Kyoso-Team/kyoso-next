@@ -6,8 +6,11 @@ import { calculateBws, getEligibleBadges } from "./bws";
 const linear: BWSSettings = { type: "linear", x: 0.9937, y: 2, z: 1 };
 const quadratic: BWSSettings = { type: "quadratic", x: 0.9937, y: 2, z: 1 };
 
-const generateBadges = (id: number, awardedAt: Date, isBwsEligible = true) =>
-  ({ id, awardedAt, isBwsEligible }) as never;
+const generateBadges = (id: number, awardedAt: Date, isBwsEligible = true) => ({
+  id,
+  awardedAt,
+  isBwsEligible,
+});
 
 describe("getEligibleBadges", () => {
   const badges = [
@@ -147,9 +150,6 @@ describe("calculateBws", () => {
   });
 
   describe("ineligible badges are excluded", () => {
-    // Rank 5949 user with 1 eligible and 6 ineligible badges
-    // (e.g. mapping contest / community contribution badges).
-    // Counting all 7 badges (linear) wrongly yields 588.
     const userBadges = [
       generateBadges(1, new Date("2023-05-20")),
       generateBadges(2, new Date("2024-02-10"), false),

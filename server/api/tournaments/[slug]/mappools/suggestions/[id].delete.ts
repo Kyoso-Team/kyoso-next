@@ -41,6 +41,26 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
 
   const { existingSuggestion } = await checkSuggestion(suggestion, session);
 
+  const mappool = await db.query.tournamentMappool.findFirst({
+    where: {
+      id: existingSuggestion.tournamentMappoolId,
+    },
+  });
+
+  if (!mappool) {
+    throw createError({
+      status: 404,
+      message: "Mappool not found",
+    });
+  }
+
+  if (mappool.releasedAt) {
+    throw createError({
+      status: 409,
+      message: "Mappool is published and read-only",
+    });
+  }
+
   await db
     .delete(tournamentMappoolEntry)
     .where(eq(tournamentMappoolEntry.id, existingSuggestion.id));

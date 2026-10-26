@@ -1,12 +1,62 @@
 import { defineMutationOptions } from "@pinia/colada";
-import type { UpdateMappoolEntry } from "~~/shared/validation/tournament/mappools";
+import type { MappoolSlot, UpdateMappoolEntry } from "~~/shared/validation/tournament/mappools";
 
 import { $fetch } from "#build/fetch";
-import { MAPPOOLS_QUERY_KEYS, type MappoolSuggestions } from "~/queries/mappools";
+import { MAPPOOLS_QUERY_KEYS, type MappoolResponse } from "~/queries/mappools";
+
+export type ConfigureMappoolInput = {
+  roundId: number;
+  mappoolSlots: MappoolSlot[];
+};
+
+export type UpdateMappoolInput = {
+  poolId: number;
+  roundId: number;
+  data: {
+    mappoolSlots: MappoolSlot[];
+  };
+};
+
+export const configureMappoolMutation = defineMutationOptions(() => {
+  const queryCache = useQueryCache();
+  const route = useRoute("tournaments-slug");
+
+  return {
+    mutation: ({ roundId: _roundId, ...body }: ConfigureMappoolInput) =>
+      $fetch(`/api/tournaments/${route.params.slug}/mappools`, {
+        method: "POST",
+        body,
+      }),
+    onSuccess: async (_, input) => {
+      await queryCache.invalidateQueries({
+        key: MAPPOOLS_QUERY_KEYS.suggestionsByRound(route.params.slug, input.roundId),
+      });
+    },
+  };
+});
+
+export const updateMappoolMutation = defineMutationOptions(() => {
+  const queryCache = useQueryCache();
+  const route = useRoute("tournaments-slug");
+
+  return {
+    mutation: ({ roundId: _roundId, poolId, data }: UpdateMappoolInput) =>
+      $fetch(`/api/tournaments/${route.params.slug}/mappools/${poolId}`, {
+        method: "PATCH",
+        body: data,
+      }),
+    onSuccess: async (_, input) => {
+      await queryCache.invalidateQueries({
+        key: MAPPOOLS_QUERY_KEYS.suggestionsByRound(route.params.slug, input.roundId),
+      });
+    },
+  };
+});
 
 export type AddMappoolSuggestionInput = {
   beatmapId: number;
   roundId: number;
+  tournamentMappoolId: number;
   slot?: string;
   position?: number;
 };
@@ -16,10 +66,10 @@ export const addMappoolSuggestionMutation = defineMutationOptions(() => {
   const route = useRoute("tournaments-slug");
 
   return {
-    mutation: (input: AddMappoolSuggestionInput) =>
+    mutation: ({ roundId: _roundId, ...body }: AddMappoolSuggestionInput) =>
       $fetch(`/api/tournaments/${route.params.slug}/mappools/suggestions`, {
         method: "POST",
-        body: input,
+        body,
       }),
     onSuccess: async (_, input) => {
       await queryCache.invalidateQueries({
@@ -47,11 +97,16 @@ export const useUpdateMappoolSuggestion = defineMutation(() => {
       } else {
         queryCache.setQueryData(
           MAPPOOLS_QUERY_KEYS.suggestionsByRound(route.params.slug, input.roundId),
-          (entries: MappoolSuggestions | undefined) =>
-            entries?.map((entry) => {
-              if (entry.id !== input.suggestionId) return entry;
-              return { ...entry, ...data.entry };
-            }),
+          (current: unknown) => {
+            if (!current) return current;
+            const pool = current as MappoolResponse;
+            return {
+              ...pool,
+              entries: pool.entries.map((entry) =>
+                entry.id === input.suggestionId ? { ...entry, ...data.entry } : entry,
+              ),
+            };
+          },
         );
       }
     },

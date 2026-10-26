@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { useRouteQuery } from "@vueuse/router";
+import type { MappoolSlot } from "~~/shared/validation/tournament/mappools";
 
+import { configureMappoolMutation, updateMappoolMutation } from "~/mutations/mappools";
 import { mapppoolSuggestionsQuery } from "~/queries/mappools";
 import { roundsQuery } from "~/queries/rounds";
+import { apiErrorMessage } from "~/utils/api";
 
 const route = useRoute("tournaments-slug");
 
@@ -16,16 +19,43 @@ const selectedRoundId = useRouteQuery("roundId", activeRound.value?.id, {
   mode: "push",
 });
 
-const selectedRound = computed(() => {
-  return rounds.value?.find((round) => round.id === selectedRoundId.value);
-});
-
 const enabled = computed(() => !!selectedRoundId.value);
 
 const { state: mappool } = useQuery(() => ({
   ...mapppoolSuggestionsQuery({ slug: route.params.slug, roundId: selectedRoundId.value! }),
   enabled: enabled.value,
 }));
+
+const mappoolData = computed(() =>
+  mappool.value.status === "success" ? mappool.value.data?.mappool : undefined,
+);
+const mappoolEntries = computed(() => mappool.value.data?.entries ?? []);
+
+const { mutateAsync: configureMappool, error: configError } = useMutation(
+  configureMappoolMutation(),
+);
+const { mutateAsync: updateMappool, error: updateError } = useMutation(updateMappoolMutation());
+
+const configOpen = ref(false);
+const editingMappool = computed(() => mappoolData.value !== null);
+
+const configureError = computed(() => configError.value || updateError.value);
+
+const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) => {
+  if (mappoolData.value) {
+    await updateMappool({
+      poolId: mappoolData.value.id,
+      roundId: selectedRoundId.value!,
+      data: { mappoolSlots: values.mappoolSlots },
+    });
+  } else {
+    await configureMappool({
+      roundId: selectedRoundId.value!,
+      mappoolSlots: values.mappoolSlots,
+    });
+  }
+  configOpen.value = false;
+};
 </script>
 
 <template>
@@ -37,18 +67,26 @@ const { state: mappool } = useQuery(() => ({
     </NuxtLink>
   </template>
   <template v-else>
-    <Select v-model="selectedRoundId" :defaultValue="selectedRoundId">
-      <SelectTrigger class="mt-2">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem v-for="round in rounds?.toReversed()" :value="round.id">
-          {{ round.name }}
-        </SelectItem>
-      </SelectContent>
-    </Select>
+    <div class="mt-2 flex items-center justify-between gap-2">
+      <Select v-model="selectedRoundId" :defaultValue="selectedRoundId">
+        <SelectTrigger class="w-56">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem v-for="round in rounds?.toReversed()" :value="round.id">
+            {{ round.name }}
+          </SelectItem>
+        </SelectContent>
+      </Select>
+      <Button size="sm" @click="configOpen = true">
+        {{ mappoolData ? "Edit mappool" : "Configure mappool" }}
+      </Button>
+    </div>
     <template v-if="mappool.status === 'success'">
-      <DnDProvider>
+      <p v-if="!mappoolData" class="text-muted-foreground">
+        This round has no mappool configured yet.
+      </p>
+      <DnDProvider v-else>
         <Transition
           mode="out-in"
           enter-from-class="opacity-0"
@@ -59,11 +97,29 @@ const { state: mappool } = useQuery(() => ({
           <TournamentMappoolsSuggestionsList
             :key="selectedRoundId"
             :roundId="selectedRoundId"
-            :mappoolSuggestions="mappool.data"
-            :mappoolSlots="selectedRound?.mappoolSlots ?? []"
+            :mappoolId="mappoolData.id"
+            :mappoolSlots="mappoolData.mappoolSlots"
+            :mappoolSuggestions="mappoolEntries"
           />
         </Transition>
       </DnDProvider>
     </template>
+
+    <Dialog v-model:open="configOpen">
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{{ editingMappool ? "Edit mappool" : "Configure mappool" }}</DialogTitle>
+          <DialogDescription>Named slots with the number of maps in each.</DialogDescription>
+        </DialogHeader>
+        <TournamentMappoolsMappoolForm
+          :key="mappoolData?.id ?? 'new'"
+          :initial="mappoolData ? { mappoolSlots: mappoolData.mappoolSlots } : undefined"
+          @submit="handleConfigureMappool"
+        />
+        <span v-if="configureError" class="text-destructive text-xs">
+          {{ apiErrorMessage(configureError) }}
+        </span>
+      </DialogContent>
+    </Dialog>
   </template>
 </template>
