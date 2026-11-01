@@ -3,6 +3,7 @@ import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import type { MappoolEntry } from "~~/server/database/schema";
 import { tournamentMappoolEntry } from "~~/server/database/schema";
+import { mappoolService } from "~~/server/services/mappools";
 import type { SessionPayload } from "~~/server/utils/auth";
 
 const checkSuggestion = async (suggestion: MappoolEntry | undefined, session: SessionPayload) => {
@@ -41,23 +42,12 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
 
   const { existingSuggestion } = await checkSuggestion(suggestion, session);
 
-  const mappool = await db.query.tournamentMappool.findFirst({
-    where: {
-      id: existingSuggestion.tournamentMappoolId,
-    },
-  });
+  const mappoolResult = await mappoolService.ensureMappool(existingSuggestion.tournamentMappoolId);
 
-  if (!mappool) {
+  if (mappoolResult.isErr()) {
     throw createError({
-      status: 404,
-      message: "Mappool not found",
-    });
-  }
-
-  if (mappool.releasedAt) {
-    throw createError({
-      status: 409,
-      message: "Mappool is published and read-only",
+      status: mappoolResult.error.status,
+      message: mappoolResult.error.message,
     });
   }
 

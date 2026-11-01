@@ -24,8 +24,7 @@ const ensureBeatmap = async (osuBeatmapId: number) => {
   const result = await Result.gen(async function* () {
     const beatmapFileContent = yield* Result.await(beatmapService.downloadBeatmap(osuBeatmapId));
     const { parsedBeatmap, checksum } = yield* beatmapService.beatmapParse(beatmapFileContent);
-    // Old osu file formats don't contain beatmap/beatmapset IDs
-    // so we fetch them from API as fallback
+
     const { beatmapId, beatmapsetId } = yield* Result.await(
       beatmapService.resolveBeatmapIds(parsedBeatmap, checksum),
     );
@@ -102,10 +101,17 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
     });
   }
 
-  if (mappool.releasedAt) {
+  if (mappool.releasedAt || mappool.finalizedAt) {
     throw createError({
       status: 409,
       message: "Mappool is published and read-only",
+    });
+  }
+
+  if (mappool.finalizedAt) {
+    throw createError({
+      status: 409,
+      message: "Mappool is finalized and suggestions are locked",
     });
   }
 

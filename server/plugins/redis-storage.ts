@@ -7,7 +7,8 @@ export default defineNitroPlugin(() => {
     base: "redis",
     host: useRuntimeConfig().redis.host,
     port: useRuntimeConfig().redis.port ?? 6379,
-    password: process.env.NODE_ENV === "production" ? useRuntimeConfig().redis.password : undefined,
+    password:
+      import.meta.env.NODE_ENV === "production" ? useRuntimeConfig().redis.password : undefined,
   });
 
   storage.mount("redis", driver);

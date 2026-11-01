@@ -10,6 +10,7 @@ const props = defineProps<{
   beatmap: MappoolSuggestions[number]["beatmap"];
   modBits: number;
   statOverrides?: StatOverrides;
+  locked?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -166,7 +167,7 @@ const resetEdits = () => {
         :title="!allowedDiffAdjust ? 'Incompatible mod for difficulty adjust' : 'Difficuly adjust'"
       >
         <PopoverTrigger as-child>
-          <Button :disabled="!allowedDiffAdjust" variant="ghost" size="icon-sm">
+          <Button :disabled="!allowedDiffAdjust || locked" variant="ghost" size="icon-sm">
             <Icon name="fa7-solid:gear" />
           </Button>
         </PopoverTrigger>

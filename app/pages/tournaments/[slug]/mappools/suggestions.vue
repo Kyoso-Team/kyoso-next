@@ -78,7 +78,7 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
           </SelectItem>
         </SelectContent>
       </Select>
-      <Button size="sm" @click="configOpen = true">
+      <Button :disabled="mappoolData?.finalizedAt !== null" size="sm" @click="configOpen = true">
         <Icon name="fa7-solid:gear" />
         {{ mappoolData ? "Mappool configuration" : "Configure mappool" }}
       </Button>
@@ -88,21 +88,22 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
         This round has no mappool configured yet.
       </p>
       <DnDProvider v-else>
-        <Transition
+        <!-- <Transition
           mode="out-in"
           enter-from-class="opacity-0"
           leave-to-class="opacity-0"
           enter-active-class="transition-opacity duration-200"
           leave-active-class="transition-opacity duration-200"
-        >
-          <TournamentMappoolsSuggestionsList
-            :key="selectedRoundId"
-            :roundId="selectedRoundId"
-            :mappoolId="mappoolData.id"
-            :mappoolSlots="mappoolData.mappoolSlots"
-            :mappoolSuggestions="mappoolEntries"
-          />
-        </Transition>
+        > -->
+        <TournamentMappoolsSuggestionsList
+          :key="selectedRoundId"
+          :roundId="selectedRoundId"
+          :mappoolId="mappoolData.id"
+          :mappoolSlots="mappoolData.mappoolSlots"
+          :mappoolSuggestions="mappoolEntries"
+          :finalizedAt="mappoolData.finalizedAt"
+        />
+        <!-- </Transition> -->
       </DnDProvider>
     </template>
 

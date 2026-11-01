@@ -18,6 +18,7 @@ export default defineNuxtConfig({
     preset: "bun",
   },
   experimental: {
+    nitroAutoImports: true,
     typedPages: true,
     strictRouteTypes: true,
   },

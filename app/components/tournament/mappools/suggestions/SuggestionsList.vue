@@ -2,7 +2,11 @@
 import { useMediaQuery } from "@vueuse/core";
 
 import { DEFAULT_MOD_COLOR_MAP } from "~/lib/mods";
-import { addMappoolSuggestionMutation, useRemoveMappoolSuggestion } from "~/mutations/mappools";
+import {
+  addMappoolSuggestionMutation,
+  finalizeMappoolMutation,
+  useRemoveMappoolSuggestion,
+} from "~/mutations/mappools";
 import { type MappoolSuggestions } from "~/queries/mappools";
 import { apiErrorMessage } from "~/utils/api";
 
@@ -15,7 +19,24 @@ const props = defineProps<{
   mappoolId: number;
   mappoolSlots: { name: string; count: number }[];
   mappoolSuggestions: MappoolSuggestions;
+  finalizedAt: string | null;
 }>();
+
+const isLocked = computed(() => props.finalizedAt !== null);
+
+const {
+  mutateAsync: finalizeMappool,
+  isLoading: isFinalizing,
+  error: finalizeError,
+  reset: resetFinalizeError,
+} = useMutation(finalizeMappoolMutation());
+
+const handleFinalize = async () => {
+  await finalizeMappool({
+    mappoolId: props.mappoolId,
+    roundId: props.roundId,
+  });
+};
 
 const isFinePointer = useMediaQuery("(pointer: fine)");
 
@@ -82,6 +103,7 @@ const openSheet = ref(false);
               :key="suggestion.id"
               :entry="suggestion"
               :round-id="roundId"
+              :locked="isLocked"
               @delete="
                 () =>
                   remove({
@@ -93,7 +115,7 @@ const openSheet = ref(false);
           </div>
         </div>
 
-        <div class="w-full">
+        <div v-if="!isLocked" class="w-full">
           <Button
             v-if="!showInput"
             variant="ghost"
@@ -184,12 +206,40 @@ const openSheet = ref(false);
                 :position="slotNumber"
                 :round-id="roundId"
                 :mappool-id="mappoolId"
+                :locked="isLocked"
               />
             </div>
           </div>
         </div>
-        <SheetFooter>
-          <Button>Finalize</Button>
+        <SheetFooter class="flex flex-col items-end gap-1">
+          <Button v-if="isLocked" variant="outline" disabled>
+            <Icon name="fa7-solid:lock" />
+            Finalized
+          </Button>
+          <AlertDialog v-else>
+            <AlertDialogTrigger as-child>
+              <Button :disabled="isFinalizing">
+                <Spinner v-if="isFinalizing" />
+                <template v-else>Finalize</template>
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Finalize mappool</AlertDialogTitle>
+              </AlertDialogHeader>
+              <AlertDialogDescription>
+                This will automatically move the mappool into playtesting phase and lock the
+                suggestions. Are you sure you want to proceed?
+              </AlertDialogDescription>
+              <AlertDialogFooter>
+                <AlertDialogAction @click="handleFinalize">Confirm</AlertDialogAction>
+                <AlertDialogCancel @click="resetFinalizeError">Cancel</AlertDialogCancel>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <span v-if="finalizeError" class="text-destructive text-xs">
+            {{ apiErrorMessage(finalizeError) }}
+          </span>
         </SheetFooter>
       </SheetContent>
     </div>

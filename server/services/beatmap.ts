@@ -1,13 +1,23 @@
 import crypto from "node:crypto";
 
-import { Result } from "better-result";
+import { Result, TaggedError } from "better-result";
 import { APIError } from "osu-api-v2-js";
 import { BeatmapDecoder } from "osu-parsers";
-import { OsuApiError, BeatmapDecodingError } from "~~/server/utils/osu/errors";
 
 import { osuClient } from "../osu-client";
 
 type ParsedBeatmap = ReturnType<BeatmapDecoder["decodeFromString"]>;
+
+class OsuApiError extends TaggedError("OsuApiError")<{
+  status: number;
+  message: string;
+  cause: unknown;
+}> {}
+
+class BeatmapDecodingError extends TaggedError("BeatmapDecodingError")<{
+  status: number;
+  cause: unknown;
+}> {}
 
 export class BeatmapService {
   constructor() {}
@@ -28,6 +38,7 @@ export class BeatmapService {
   }
 
   public async resolveBeatmapIds(parsedBeatmap: ParsedBeatmap, checksum: string) {
+    // Old osu file formats don't contain beatmap/beatmapset IDs
     if (parsedBeatmap.metadata.beatmapId !== 0 && parsedBeatmap.metadata.beatmapSetId !== 0) {
       return Result.ok({
         beatmapId: parsedBeatmap.metadata.beatmapId,
@@ -35,7 +46,10 @@ export class BeatmapService {
       });
     }
 
-    return (await this.fetchBeatmapByChecksum(checksum)).map((res) => {
+    // Fetch such beatmaps from API as fallback
+    const fetchedBeatmaps = await this.fetchBeatmapByChecksum(checksum);
+
+    return fetchedBeatmaps.map((res) => {
       return {
         beatmapId: res.id,
         beatmapsetId: res.beatmapset_id,

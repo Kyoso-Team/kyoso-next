@@ -20,7 +20,9 @@
         A web application for hosting osu! tournaments in a professional manner, regardless of scale
         or complexity.
       </p>
-      <NuxtLink to="/dashboard"><Button size="lg">Go to dashboard</Button></NuxtLink>
+      <NuxtLink to="/dashboard">
+        <Button size="lg">Go to dashboard</Button>
+      </NuxtLink>
     </div>
   </main>
 </template>

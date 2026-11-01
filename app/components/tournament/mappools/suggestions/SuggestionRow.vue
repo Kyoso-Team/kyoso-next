@@ -10,7 +10,11 @@ import type { MappoolSuggestions } from "~/queries/mappools";
 
 import SuggestedBy from "./SuggestedBy.vue";
 
-const props = defineProps<{ entry: MappoolSuggestions[number]; roundId: number }>();
+const props = defineProps<{
+  entry: MappoolSuggestions[number];
+  roundId: number;
+  locked?: boolean;
+}>();
 const emit = defineEmits<{ delete: [] }>();
 const beatmap = computed(() => props.entry.beatmap);
 
@@ -63,6 +67,7 @@ const dragItem = useTemplateRef("dragItem");
 
 const { isDragging } = makeDraggable(dragItem, {
   dragHandle: ".drag-handler",
+  disabled: computed(() => props.locked),
   // modifier: {
   //   keys: ["AltLeft"],
   //   method: "every",
@@ -126,7 +131,7 @@ const { isDragging } = makeDraggable(dragItem, {
               : 'bg-(--mod-color)/10! text-(--mod-color)! opacity-60 transition-colors hover:bg-(--mod-color)/30!',
           )
         "
-        :disabled="isAssigned"
+        :disabled="isAssigned || locked"
         title="Toggle freemod"
         @click="saveFm"
         >FM</Button
@@ -140,7 +145,7 @@ const { isDragging } = makeDraggable(dragItem, {
               '--mod-color': `${DEFAULT_MOD_COLOR_MAP[mod] ?? '#FFFFFF'}`,
             }"
             class="text-shadow bg-(--mod-color)/30! text-xs text-(--mod-color)! hover:bg-(--mod-color)/50!"
-            :disabled="isAssigned"
+            :disabled="isAssigned || locked"
             >{{ mod }}</Button
           >
           <span class="ml-1 text-[10px] font-bold" v-if="entry.statOverrides?.clockRate"
@@ -173,6 +178,7 @@ const { isDragging } = makeDraggable(dragItem, {
         :beatmap="entry.beatmap"
         :mod-bits="entry.modBits"
         :stat-overrides="entry.statOverrides ?? undefined"
+        :locked="locked"
         @update:stat-overrides="(o) => saveSuggestion({ statOverrides: o })"
       />
     </div>
@@ -187,6 +193,7 @@ const { isDragging } = makeDraggable(dragItem, {
       <Textarea
         v-else
         v-model.trim="note"
+        :disabled="locked"
         @blur="saveNote"
         @keydown.stop
         autocomplete="off"
@@ -197,7 +204,7 @@ const { isDragging } = makeDraggable(dragItem, {
 
     <div class="flex h-full items-center justify-end gap-3">
       <Button
-        v-if="props.entry.submittedByUser.osuId === user?.osuId"
+        v-if="props.entry.submittedByUser.osuId === user?.osuId && !locked"
         variant="ghost"
         size="icon-xs"
         class="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
@@ -206,7 +213,7 @@ const { isDragging } = makeDraggable(dragItem, {
       >
         <Icon size="14" name="fa7-solid:trash-alt" />
       </Button>
-      <div class="drag-handler flex h-full items-center hover:cursor-move">
+      <div v-if="!locked" class="drag-handler flex h-full items-center hover:cursor-move">
         <Icon size="16" name="fa7-solid:grid-vertical" class="shrink-0"></Icon>
       </div>
     </div>

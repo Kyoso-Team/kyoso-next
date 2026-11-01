@@ -2,6 +2,21 @@
 import { buildUrl } from "~/lib/utils";
 
 const { user } = useUserSession();
+const authClient = useAuthClient();
+
+const isLoggingIn = ref(false);
+
+const login = async () => {
+  isLoggingIn.value = true;
+  await authClient?.signIn
+    .social({
+      provider: "osu",
+      callbackURL: "/dashboard",
+    })
+    .catch(() => {
+      isLoggingIn.value = false;
+    });
+};
 </script>
 
 <template>
@@ -18,6 +33,10 @@ const { user } = useUserSession();
             </Avatar>
           </PopoverTrigger>
         </div>
+        <Button v-else :disabled="isLoggingIn" @click="login">
+          <Spinner v-if="isLoggingIn" />
+          {{ isLoggingIn ? "Logging in..." : "Login" }}
+        </Button>
       </div>
     </header>
     <ProfileMenu />

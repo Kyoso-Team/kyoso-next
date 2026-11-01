@@ -53,6 +53,28 @@ export const updateMappoolMutation = defineMutationOptions(() => {
   };
 });
 
+export type FinalizeMappoolInput = {
+  roundId: number;
+  mappoolId: number;
+};
+
+export const finalizeMappoolMutation = defineMutationOptions(() => {
+  const queryCache = useQueryCache();
+  const route = useRoute("tournaments-slug");
+
+  return {
+    mutation: ({ roundId: _roundId, mappoolId }: FinalizeMappoolInput) =>
+      $fetch(`/api/tournaments/${route.params.slug}/mappools/${mappoolId}/finalize`, {
+        method: "POST",
+      }),
+    onSuccess: async (_, input) => {
+      await queryCache.invalidateQueries({
+        key: MAPPOOLS_QUERY_KEYS.suggestionsByRound(route.params.slug, input.roundId),
+      });
+    },
+  };
+});
+
 export type AddMappoolSuggestionInput = {
   beatmapId: number;
   roundId: number;

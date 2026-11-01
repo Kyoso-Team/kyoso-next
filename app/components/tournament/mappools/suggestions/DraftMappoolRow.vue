@@ -16,6 +16,7 @@ const props = defineProps<{
   roundId: number;
   mappoolId: number;
   suggestion: MappoolSuggestions[number] | undefined;
+  locked?: boolean;
 }>();
 
 const modBits = toRef(() => props.suggestion?.modBits ?? 0);
@@ -64,6 +65,7 @@ const submitSuggestion = async () => {
 };
 
 const handleDrop = (val: { suggestionId: number; roundId: number }) => {
+  if (props.locked) return;
   if (val.suggestionId === props.suggestion?.id) return;
   update({
     roundId: val.roundId,
@@ -124,7 +126,9 @@ const clearSuggestion = () => {
 <template>
   <Zone
     :data-assigned="!!suggestion"
-    :drag-data="suggestion ? () => ({ suggestionId: suggestion!.id, roundId }) : undefined"
+    :drag-data="
+      suggestion && !locked ? () => ({ suggestionId: suggestion!.id, roundId }) : undefined
+    "
     @drop="handleDrop"
     class="col-span-full grid h-12 grid-cols-subgrid items-center rounded-md border-2 px-2 text-xs data-[assigned=false]:border-dashed"
     :style="{
@@ -134,7 +138,10 @@ const clearSuggestion = () => {
   >
     <div v-if="!suggestion" class="col-span-full text-center">
       <div class="flex items-center justify-center gap-2">
-        <template v-if="!showInput">
+        <template v-if="locked">
+          <span>No map</span>
+        </template>
+        <template v-else-if="!showInput">
           <span>No map</span>
           <Button @click="showInput = true" size="icon-xs" variant="outline">
             <Icon name="fa7-solid:plus" />
@@ -200,6 +207,7 @@ const clearSuggestion = () => {
             )
           "
           title="Toggle freemod"
+          :disabled="locked"
           @click="handleFmToggle"
           >FM</Button
         >
@@ -209,6 +217,7 @@ const clearSuggestion = () => {
               variant="outline"
               size="icon"
               class="text-shadow text-xs"
+              :disabled="locked"
               :style="{
                 backgroundColor: `${DEFAULT_MOD_COLOR_MAP[mod] ?? '#FFFFFF'}30`,
                 color: `${DEFAULT_MOD_COLOR_MAP[mod] ?? '#FFFFFF'}`,
@@ -253,11 +262,13 @@ const clearSuggestion = () => {
         class="h-8 text-xs!"
         placeholder="Anything notable..."
         autocomplete="off"
+        :disabled="locked"
         @blur="savePoolingNote"
         @keydown.stop
       />
       <div class="flex h-full items-center justify-end gap-3">
         <Button
+          v-if="!locked"
           variant="ghost"
           size="icon-xs"
           class="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
