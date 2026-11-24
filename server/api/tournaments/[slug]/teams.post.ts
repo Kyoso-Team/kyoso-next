@@ -1,18 +1,20 @@
+import { HTTPError } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentParticipants } from "~~/server/database/schema";
 import { tournamentTeams } from "~~/server/database/schema";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 import { ensureUsers } from "~~/server/utils/osu/users";
 import { tournamentTeamRegistrationCreateSchema } from "~~/shared/validation/tournament/registration";
 
 export default defineProtectedTournamentHandler(async (event, { session, tournament }) => {
   if (tournament.type !== "teams") {
-    throw createError({ status: 400, message: "Cannot register teams" });
+    throw new HTTPError({ status: 400, message: "Cannot register teams" });
   }
 
   const schema = tournamentTeamRegistrationCreateSchema(tournament.minTeamSize!);
 
-  const body = await readValidatedBody(event, (body) => v.parse(schema, body));
+  const body = v.parse(schema, await event.req.json());
 
   await db.transaction(async (tx) => {
     const newTeam = await tx

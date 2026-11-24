@@ -1,21 +1,23 @@
 import { eq } from "drizzle-orm";
+import { HTTPError, getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import type { MappoolEntry } from "~~/server/database/schema";
 import { tournamentMappoolEntry } from "~~/server/database/schema";
 import { mappoolService } from "~~/server/services/mappools";
 import type { SessionPayload } from "~~/server/utils/auth";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 
 const checkSuggestion = async (suggestion: MappoolEntry | undefined, session: SessionPayload) => {
   if (!suggestion) {
-    throw createError({
+    throw new HTTPError({
       status: 404,
       message: "Suggestion not found",
     });
   }
 
   if (suggestion.submittedByUserId !== Number(session.user.id)) {
-    throw createError({
+    throw new HTTPError({
       status: 403,
       message: "Can only update own suggestions",
     });
@@ -45,7 +47,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
   const mappoolResult = await mappoolService.ensureMappool(existingSuggestion.tournamentMappoolId);
 
   if (mappoolResult.isErr()) {
-    throw createError({
+    throw new HTTPError({
       status: mappoolResult.error.status,
       message: mappoolResult.error.message,
     });

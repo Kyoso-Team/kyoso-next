@@ -3,7 +3,9 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { nanoid } from "nanoid";
 import * as v from "valibot";
 
+import { defineProtectedEventHandler } from "../utils/handlers/auth.handler";
 import { validateTournamentAccess } from "../utils/handlers/tournament-access.handler";
+import { s3Client } from "../utils/s3";
 
 const schema = v.object({
   slug: v.string(),
@@ -13,7 +15,7 @@ const schema = v.object({
 });
 
 export default defineProtectedEventHandler(async (event, { session }) => {
-  const body = await readValidatedBody(event, (body) => v.parse(schema, body));
+  const body = v.parse(schema, await event.req.json());
 
   const ext = body.contentType.split("/").at(-1);
 

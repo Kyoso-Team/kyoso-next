@@ -1,16 +1,16 @@
 import { and, eq } from "drizzle-orm";
+import { HTTPError, getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentRounds } from "~~/server/database/schema";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 
 export default defineTournamentAccessHandler(async (event, { tournament }) => {
-  const { id: roundId } = await getValidatedRouterParams(event, (params) =>
-    v.parse(
-      v.object({
-        id: v.pipe(v.string(), v.toNumber()),
-      }),
-      params,
-    ),
+  const { id: roundId } = await getValidatedRouterParams(
+    event,
+    v.object({
+      id: v.pipe(v.string(), v.toNumber()),
+    }),
   );
 
   const result = await db
@@ -19,6 +19,6 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
     .returning({ id: tournamentRounds.id });
 
   if (result.length === 0) {
-    throw createError({ statusCode: 404, message: "Round not found" });
+    throw new HTTPError({ status: 404, message: "Round not found" });
   }
 });

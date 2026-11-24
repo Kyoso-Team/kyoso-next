@@ -1,14 +1,17 @@
 import { eq } from "drizzle-orm";
+import { getQuery } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournaments } from "~~/server/database/schema";
+import { pick } from "~~/server/utils/database";
+import { defineProtectedEventHandler } from "~~/server/utils/handlers/auth.handler";
 
 const schema = v.object({
   slug: v.string(),
 });
 
 export default defineProtectedEventHandler(async (event) => {
-  const { slug } = await getValidatedQuery(event, (query) => v.parse(schema, query));
+  const { slug } = v.parse(schema, getQuery(event));
 
   const result = await db
     .select(pick(tournaments, { id: true }))

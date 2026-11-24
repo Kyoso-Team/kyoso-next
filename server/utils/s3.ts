@@ -1,4 +1,5 @@
 import { S3Client } from "@aws-sdk/client-s3";
+import { useRuntimeConfig } from "nitro/runtime-config";
 
 const runtimeConfig = useRuntimeConfig();
 

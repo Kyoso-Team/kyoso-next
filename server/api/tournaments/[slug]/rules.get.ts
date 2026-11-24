@@ -1,4 +1,6 @@
+import { defineCachedFunction } from "nitro/cache";
 import { db } from "~~/server/database/client";
+import { defineTournamentHandler } from "~~/server/utils/handlers/public/tournament.handler";
 
 const getRules = defineCachedFunction(
   async (slug: string) => {

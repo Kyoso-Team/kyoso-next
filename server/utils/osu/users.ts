@@ -1,4 +1,5 @@
 import { inArray, sql } from "drizzle-orm";
+import { useRuntimeConfig } from "nitro/runtime-config";
 import { Ruleset, type User } from "osu-api-v2-js";
 import { db } from "~~/server/database/client";
 import { badges, countries, users, userAwardedBadges, userRanks } from "~~/server/database/schema";

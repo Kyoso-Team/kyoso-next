@@ -1,9 +1,11 @@
 import { Result } from "better-result";
+import { HTTPError } from "nitro/h3";
 import { getModsEnum } from "osu-web.js";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { beatmaps, osuBeatmapFile, tournamentMappoolEntry } from "~~/server/database/schema";
 import { beatmapService } from "~~/server/services/beatmap";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 import { isOsuMod } from "~~/shared/osu/mods";
 import { mappoolEntryCreateSchema } from "~~/shared/validation/tournament/mappools";
 
@@ -38,7 +40,7 @@ const ensureBeatmap = async (osuBeatmapId: number) => {
   });
 
   if (result.isErr()) {
-    throw createError({
+    throw new HTTPError({
       status: result.error.status,
       message: result.error.message,
     });
@@ -79,9 +81,9 @@ const ensureBeatmap = async (osuBeatmapId: number) => {
 };
 
 export default defineProtectedTournamentHandler(async (event, { session }) => {
-  const body = await readBody(event);
+  const body = (await event.req.json()) as Record<string, unknown>;
 
-  const payload: typeof tournamentMappoolEntry.$inferInsert = {
+  const payload = {
     ...body,
     submittedByUserId: Number(session.user.id),
   };
@@ -95,21 +97,21 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
   });
 
   if (!mappool) {
-    throw createError({
+    throw new HTTPError({
       status: 404,
       message: "Mappool not found",
     });
   }
 
   if (mappool.releasedAt || mappool.finalizedAt) {
-    throw createError({
+    throw new HTTPError({
       status: 409,
       message: "Mappool is published and read-only",
     });
   }
 
   if (mappool.finalizedAt) {
-    throw createError({
+    throw new HTTPError({
       status: 409,
       message: "Mappool is finalized and suggestions are locked",
     });
@@ -119,7 +121,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
     const poolSlot = mappool.mappoolSlots.find((candidate) => candidate.name === mappoolEntry.slot);
 
     if (!poolSlot) {
-      throw createError({
+      throw new HTTPError({
         status: 400,
         message: `Unknown slot "${mappoolEntry.slot}"`,
       });
@@ -129,7 +131,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
       mappoolEntry.position &&
       (mappoolEntry.position < 1 || mappoolEntry.position > poolSlot.count)
     ) {
-      throw createError({
+      throw new HTTPError({
         status: 400,
         message: `Position ${mappoolEntry.position} is out of range for slot "${poolSlot.name}" (1-${poolSlot.count})`,
       });
@@ -149,7 +151,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
   });
 
   if (existingMappoolEntry) {
-    throw createError({
+    throw new HTTPError({
       status: 400,
       message: "This mappool entry already exists",
       data: {

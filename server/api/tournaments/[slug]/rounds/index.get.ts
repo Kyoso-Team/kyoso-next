@@ -1,4 +1,5 @@
 import { db } from "~~/server/database/client";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 
 export default defineProtectedTournamentHandler(async (_, { tournament }) => {
   const rows = await db.query.tournamentRounds.findMany({

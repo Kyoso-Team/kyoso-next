@@ -1,5 +1,6 @@
 import { db } from "../database/client";
 import type { badges } from "../database/schema";
+import { defineProtectedEventHandler } from "../utils/handlers/auth.handler";
 
 type Badge = typeof badges.$inferSelect & { awardedAt: Date };
 

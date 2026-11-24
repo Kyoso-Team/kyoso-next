@@ -1,16 +1,16 @@
+import { defineCachedHandler } from "nitro/cache";
+import { getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 
 import { db } from "../../database/client";
 
-export default defineCachedEventHandler(
+export default defineCachedHandler(
   async (event) => {
-    const { beatmapId } = await getValidatedRouterParams(event, (params) =>
-      v.parse(
-        v.object({
-          beatmapId: v.pipe(v.string(), v.toNumber(), v.integer()),
-        }),
-        params,
-      ),
+    const { beatmapId } = await getValidatedRouterParams(
+      event,
+      v.object({
+        beatmapId: v.pipe(v.string(), v.toNumber(), v.integer()),
+      }),
     );
 
     const result = await db.query.osuBeatmapFile.findFirst({

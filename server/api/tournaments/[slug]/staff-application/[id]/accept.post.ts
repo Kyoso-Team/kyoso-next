@@ -1,22 +1,20 @@
 import { eq } from "drizzle-orm";
+import { HTTPError, getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentAccess, tournamentStaffApplications } from "~~/server/database/schema";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 import { acceptStaffRegistrationSchema } from "~~/shared/validation/staff-registration";
 
 export default defineTournamentAccessHandler(async (event, { tournament }) => {
-  const { id: staffApplicationId } = await getValidatedRouterParams(event, (params) =>
-    v.parse(
-      v.object({
-        id: v.pipe(v.string(), v.toNumber()),
-      }),
-      params,
-    ),
+  const { id: staffApplicationId } = await getValidatedRouterParams(
+    event,
+    v.object({
+      id: v.pipe(v.string(), v.toNumber()),
+    }),
   );
 
-  const body = await readValidatedBody(event, (body) =>
-    v.parse(acceptStaffRegistrationSchema, body),
-  );
+  const body = v.parse(acceptStaffRegistrationSchema, await event.req.json());
 
   const application = await db.query.tournamentStaffApplications.findFirst({
     where: {
@@ -30,7 +28,7 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   });
 
   if (!application) {
-    throw createError({ statusCode: 404, message: "Application not found" });
+    throw new HTTPError({ status: 404, message: "Application not found" });
   }
 
   if (body.roles) {
@@ -38,7 +36,7 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
     const availableRoles = new Set(application.roles);
 
     if (!availableRoles.isSupersetOf(providedRoles)) {
-      throw createError({ statusCode: 400, message: "Invalid roles provided" });
+      throw new HTTPError({ status: 400, message: "Invalid roles provided" });
     }
   }
 

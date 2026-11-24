@@ -1,8 +1,10 @@
 import { eq } from "drizzle-orm";
+import { HTTPError, getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentMappool } from "~~/server/database/schema";
 import { mappoolService } from "~~/server/services/mappools";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 
 export default defineTournamentAccessHandler(async (event) => {
   const { id } = await getValidatedRouterParams(event, (params) =>
@@ -12,7 +14,7 @@ export default defineTournamentAccessHandler(async (event) => {
   const mappoolResult = await mappoolService.ensureMappool(id);
 
   if (mappoolResult.isErr()) {
-    throw createError({
+    throw new HTTPError({
       status: mappoolResult.error.status,
       message: mappoolResult.error.message,
     });

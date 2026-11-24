@@ -1,7 +1,9 @@
 import { and, eq, inArray } from "drizzle-orm";
+import { HTTPError, getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentMappool, tournamentMappoolEntry } from "~~/server/database/schema";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 import { mappoolUpdateSchema } from "~~/shared/validation/tournament/mappools";
 
 export default defineTournamentAccessHandler(async (event, { tournament }) => {
@@ -9,7 +11,7 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
     v.parse(v.object({ id: v.pipe(v.string(), v.toNumber()) }), params),
   );
 
-  const body = await readValidatedBody(event, (input) => v.parse(mappoolUpdateSchema, input));
+  const body = v.parse(mappoolUpdateSchema, await event.req.json());
 
   const mappool = await db.query.tournamentMappool.findFirst({
     where: {
@@ -18,8 +20,8 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   });
 
   if (!mappool) {
-    throw createError({
-      statusCode: 404,
+    throw new HTTPError({
+      status: 404,
       message: "Mappool not found",
     });
   }
@@ -35,15 +37,15 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   });
 
   if (!round) {
-    throw createError({
-      statusCode: 404,
+    throw new HTTPError({
+      status: 404,
       message: "Mappool not found",
     });
   }
 
   if (mappool.finalizedAt) {
-    throw createError({
-      statusCode: 409,
+    throw new HTTPError({
+      status: 409,
       message: "Mappool is finalized and slots are locked",
     });
   }

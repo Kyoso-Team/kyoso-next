@@ -1,11 +1,14 @@
 import { and, eq, or, sql } from "drizzle-orm";
 import { useLogger } from "evlog";
-import type { H3Event, EventHandlerRequest } from "h3";
+import type { H3Event } from "h3";
+import { getRouterParam, HTTPError } from "nitro/h3";
 import { db } from "~~/server/database/client";
 import { tournamentAccess, tournaments } from "~~/server/database/schema";
 
-type TournamentAccessEventHandler<T extends EventHandlerRequest, D> = (
-  event: H3Event<T>,
+import { defineProtectedEventHandler } from "./auth.handler";
+
+type TournamentAccessEventHandler<D> = (
+  event: H3Event,
   data: {
     sessionPayload: SessionPayload;
     tournament: Awaited<ReturnType<typeof validateTournamentAccess>>;
@@ -39,14 +42,14 @@ export const validateTournamentAccess = async (session: SessionPayload, slug: st
     .then((result) => result[0]);
 
   if (!result) {
-    throw createError({
+    throw new HTTPError({
       statusCode: 404,
       message: "Tournament does not exist",
     });
   }
 
   if (!result.hasAccess) {
-    throw createError({
+    throw new HTTPError({
       statusCode: 403,
       message: "Forbidden",
     });
@@ -55,28 +58,24 @@ export const validateTournamentAccess = async (session: SessionPayload, slug: st
   return result.tournament;
 };
 
-export function defineTournamentAccessHandler<T extends EventHandlerRequest, D>(
-  handler: TournamentAccessEventHandler<T, D>,
-) {
-  return defineEventHandler({
-    handler: defineProtectedEventHandler(async (event, { session }) => {
-      const log = useLogger(event);
+export function defineTournamentAccessHandler<D>(handler: TournamentAccessEventHandler<D>) {
+  return defineProtectedEventHandler(async (event, { session }) => {
+    const log = useLogger(event);
 
-      const tournamentSlug = getRouterParam(event, "slug");
+    const tournamentSlug = getRouterParam(event, "slug");
 
-      if (!tournamentSlug) {
-        throw createError({
-          statusCode: 400,
-          message: "URL param 'slug' not defined",
-        });
-      }
-
-      log.set({
-        tournament: { slug: tournamentSlug },
+    if (!tournamentSlug) {
+      throw new HTTPError({
+        statusCode: 400,
+        message: "URL param 'slug' not defined",
       });
+    }
 
-      const tournament = await validateTournamentAccess(session, tournamentSlug);
-      return handler(event, { sessionPayload: session, tournament });
-    }),
+    log.set({
+      tournament: { slug: tournamentSlug },
+    });
+
+    const tournament = await validateTournamentAccess(session, tournamentSlug);
+    return handler(event, { sessionPayload: session, tournament });
   });
 }

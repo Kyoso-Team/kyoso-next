@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 
 import { Result, TaggedError } from "better-result";
+import { $fetch } from "ofetch";
 import { APIError } from "osu-api-v2-js";
 import { BeatmapDecoder } from "osu-parsers";
 

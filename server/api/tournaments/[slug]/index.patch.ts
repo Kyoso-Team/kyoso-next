@@ -1,11 +1,13 @@
 import { eq } from "drizzle-orm";
+import { HTTPError } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournaments } from "~~/server/database/schema";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 import { updateTournamentSchema } from "~~/shared/validation/tournament";
 
 export default defineTournamentAccessHandler(async (event, { tournament }) => {
-  const body = await readValidatedBody(event, (b) => v.parse(updateTournamentSchema, b));
+  const body = v.parse(updateTournamentSchema, await event.req.json());
 
   const existingTournament = await db.query.tournaments.findFirst({
     where: {
@@ -21,8 +23,8 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   const validatedTournament = v.safeParse(updateTournamentSchema, tournamentEntry);
 
   if (!validatedTournament.success) {
-    throw createError({
-      statusCode: 500,
+    throw new HTTPError({
+      status: 500,
       message: `Something went wrong, please report the issue to the developer`,
     });
   }

@@ -1,5 +1,7 @@
 import { db } from "~~/server/database/client";
 import { tournaments } from "~~/server/database/schema";
+import { pick } from "~~/server/utils/database";
+import { defineProtectedEventHandler } from "~~/server/utils/handlers/auth.handler";
 
 export default defineProtectedEventHandler(async () => {
   const res = await db

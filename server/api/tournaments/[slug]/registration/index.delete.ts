@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import { and, eq } from "drizzle-orm";
+import { HTTPError } from "nitro";
 import { db } from "~~/server/database/client";
 import { tournamentParticipants } from "~~/server/database/schema";
 import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
@@ -16,11 +17,11 @@ export default defineProtectedTournamentHandler(async (_, { tournament, session 
   });
 
   if (!existingRegistration) {
-    throw createError({ statusCode: 404, message: "You are not registered for this tournament" });
+    throw new HTTPError({ statusCode: 404, message: "You are not registered for this tournament" });
   }
 
   if (dayjs().isAfter(tournament.playerRegistrationEnd)) {
-    throw createError({ statusCode: 403, message: "Registration has ended" });
+    throw new HTTPError({ statusCode: 403, message: "Registration has ended" });
   }
 
   await db

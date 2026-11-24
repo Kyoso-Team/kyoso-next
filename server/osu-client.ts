@@ -1,3 +1,4 @@
+import { useRuntimeConfig } from "nitro/runtime-config";
 import { API } from "osu-api-v2-js";
 
 const runtimeConfig = useRuntimeConfig();

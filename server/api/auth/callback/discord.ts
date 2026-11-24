@@ -1,25 +1,23 @@
 import { createError } from "evlog";
+import { getQuery, redirect } from "nitro/h3";
+import { useKV } from "nitro/kv";
+import { $fetch } from "ofetch";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { discordUsers } from "~~/server/database/schema";
+import { pick } from "~~/server/utils/database";
 import { defineProtectedEventHandler } from "~~/server/utils/handlers/auth.handler";
 import { redisStateKey } from "~~/server/utils/oauth";
 import { oauthCallbackQuerySchema } from "~~/server/utils/validation/common";
 
 export default defineProtectedEventHandler(async (event, { session }) => {
-  const { code, state } = await getValidatedQuery(event, (query) => {
-    const parse = v.safeParse(oauthCallbackQuerySchema, query);
-
-    if (!parse.success) {
-      return sendRedirect(event, "/login");
-    }
-
-    return parse.output;
-  });
+  const { code, state } = v.parse(oauthCallbackQuerySchema, getQuery(event));
 
   const stateKey = redisStateKey("discord", state);
 
-  const isValidState = await useStorage("redis").getItem(stateKey);
+  const redisStorage = useKV("redis");
+
+  const isValidState = await redisStorage.getItem(stateKey);
 
   if (!isValidState) {
     throw createError({
@@ -28,7 +26,7 @@ export default defineProtectedEventHandler(async (event, { session }) => {
     });
   }
 
-  await useStorage("redis").removeItem(stateKey);
+  await redisStorage.removeItem(stateKey);
 
   const token = await discordOAuth.validateAuthorizationCode(code, null);
 
@@ -62,5 +60,5 @@ export default defineProtectedEventHandler(async (event, { session }) => {
 
   await refreshSessionCookieCache(event);
 
-  return await sendRedirect(event, "/profile", 302);
+  return redirect("/profile", 302);
 });

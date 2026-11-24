@@ -1,24 +1,20 @@
-import type { EventHandlerRequest, H3Event } from "h3";
+import { defineHandler, type H3Event } from "h3";
 
 import type { AppSession } from "#nuxt-better-auth";
 
-export type ProtectedEventHandler<T extends EventHandlerRequest, D> = (
-  event: H3Event<T>,
+export type ProtectedEventHandler<D> = (
+  event: H3Event,
   data: {
     session: AppSession;
   },
 ) => Promise<D>;
 
-export function defineProtectedEventHandler<T extends EventHandlerRequest, D>(
-  handler: ProtectedEventHandler<T, D>,
-) {
-  return defineEventHandler({
-    handler: async (event) => {
-      const session = await requireUserSession(event);
+export function defineProtectedEventHandler<D>(handler: ProtectedEventHandler<D>) {
+  return defineHandler(async (event) => {
+    const session = await requireUserSession(event);
 
-      return await handler(event, {
-        session,
-      });
-    },
+    return await handler(event, {
+      session,
+    });
   });
 }

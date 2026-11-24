@@ -1,4 +1,6 @@
+import { HTTPError } from "nitro/h3";
 import { db } from "~~/server/database/client";
+import { defineTournamentHandler } from "~~/server/utils/handlers/public/tournament.handler";
 import { getAssetUrl } from "~~/server/utils/s3";
 import { omit } from "~~/shared/utils/misc";
 
@@ -31,7 +33,7 @@ export default defineTournamentHandler(async (_event, { tournament }) => {
 
   if (!result) {
     // this will never throw since we check for existence inside handler
-    throw createError({ statusCode: 404, message: "Tournament not found" });
+    throw new HTTPError({ status: 404, message: "Tournament not found" });
   }
 
   const dates = {

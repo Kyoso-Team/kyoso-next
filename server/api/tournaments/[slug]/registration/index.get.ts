@@ -1,4 +1,5 @@
 import { db } from "~~/server/database/client";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 import { getAssetUrl } from "~~/server/utils/s3";
 
 export default defineProtectedTournamentHandler(async (_, { session, tournament }) => {

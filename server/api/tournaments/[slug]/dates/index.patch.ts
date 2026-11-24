@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentDates, tournaments } from "~~/server/database/schema";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 import type { Nullish } from "~~/shared/types";
 import { parseUTCDate, parseUTCDateTime } from "~~/shared/utils/date";
 import { tournamentDatesFormSchema } from "~~/shared/validation/tournament/dates";
@@ -15,7 +16,7 @@ const toDatabaseDate = (value: string): Date =>
     : new Date(parseUTCDate(value).toZonedDateTime("UTC").epochMilliseconds);
 
 export default defineTournamentAccessHandler(async (event, { tournament }) => {
-  const body = await readValidatedBody(event, (body) => v.parse(tournamentDatesFormSchema, body));
+  const body = v.parse(tournamentDatesFormSchema, await event.req.json());
 
   const { playerRegs, staffRegs, dates } = body;
 

@@ -3,6 +3,8 @@ import * as v from "valibot";
 
 import { db } from "../database/client";
 import { tournaments } from "../database/schema";
+import { defineProtectedEventHandler } from "../utils/handlers/auth.handler";
+import { validateTournamentAccess } from "../utils/handlers/tournament-access.handler";
 
 const schema = v.object({
   slug: v.string(),
@@ -12,9 +14,7 @@ const schema = v.object({
 });
 
 export default defineProtectedEventHandler(async (event, { session }) => {
-  const { slug, filename, key, assetType } = await readValidatedBody(event, (body) =>
-    v.parse(schema, body),
-  );
+  const { slug, filename, key, assetType } = v.parse(schema, await event.req.json());
 
   const tournament = await validateTournamentAccess(session, slug);
 

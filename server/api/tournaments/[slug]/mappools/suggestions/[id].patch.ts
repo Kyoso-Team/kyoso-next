@@ -1,22 +1,24 @@
 import { eq, sql } from "drizzle-orm";
+import { HTTPError, getValidatedRouterParams } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import type { MappoolEntry } from "~~/server/database/schema";
 import { tournamentMappoolEntry } from "~~/server/database/schema";
 import { mappoolService } from "~~/server/services/mappools";
 import type { SessionPayload } from "~~/server/utils/auth";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 import { strippedMappoolEntryUpdateSchema } from "~~/shared/validation/tournament/mappools";
 
 const checkSuggestion = async (suggestion: MappoolEntry | undefined, session: SessionPayload) => {
   if (!suggestion) {
-    throw createError({
+    throw new HTTPError({
       status: 404,
       message: "Suggestion not found",
     });
   }
 
   if (suggestion.submittedByUserId !== Number(session.user.id)) {
-    throw createError({
+    throw new HTTPError({
       status: 403,
       message: "Can only update own suggestions",
     });
@@ -35,9 +37,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
     ),
   );
 
-  const body = await readValidatedBody(event, (body) =>
-    v.parse(strippedMappoolEntryUpdateSchema, body),
-  );
+  const body = v.parse(strippedMappoolEntryUpdateSchema, await event.req.json());
 
   const suggestion = await db.query.tournamentMappoolEntry.findFirst({
     where: {
@@ -50,7 +50,7 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
   const mappoolResult = await mappoolService.ensureMappool(existingSuggestion.tournamentMappoolId);
 
   if (mappoolResult.isErr()) {
-    throw createError({
+    throw new HTTPError({
       status: mappoolResult.error.status,
       message: mappoolResult.error.message,
     });
@@ -62,14 +62,14 @@ export default defineProtectedTournamentHandler(async (event, { session }) => {
     const poolSlot = mappool.mappoolSlots.find((candidate) => candidate.name === body.slot);
 
     if (!poolSlot) {
-      throw createError({
+      throw new HTTPError({
         status: 400,
         message: `Unknown slot "${body.slot}"`,
       });
     }
 
     if (body.position && (body.position < 1 || body.position > poolSlot.count)) {
-      throw createError({
+      throw new HTTPError({
         status: 400,
         message: `Position ${body.position} is out of range for slot "${poolSlot.name}" (1-${poolSlot.count})`,
       });

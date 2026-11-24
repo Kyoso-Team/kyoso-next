@@ -1,11 +1,12 @@
 import dayjs from "dayjs";
+import { HTTPError } from "nitro/h3";
 import { db } from "~~/server/database/client";
 import { tournamentParticipants } from "~~/server/database/schema";
 import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 
 export default defineProtectedTournamentHandler(async (_, { tournament, session }) => {
   if (dayjs().isAfter(tournament.playerRegistrationEnd)) {
-    throw createError({ statusCode: 403, message: "Registration has ended" });
+    throw new HTTPError({ status: 403, message: "Registration has ended" });
   }
 
   const existingRegistration = await db.query.tournamentParticipants.findFirst({
@@ -19,8 +20,8 @@ export default defineProtectedTournamentHandler(async (_, { tournament, session 
   });
 
   if (existingRegistration) {
-    throw createError({
-      statusCode: 400,
+    throw new HTTPError({
+      status: 400,
       message: "You are already registered for this tournament",
     });
   }

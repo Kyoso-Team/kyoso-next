@@ -1,10 +1,12 @@
+import { HTTPError } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournamentMappool } from "~~/server/database/schema";
+import { defineTournamentAccessHandler } from "~~/server/utils/handlers/tournament-access.handler";
 import { mappoolCreateSchema } from "~~/shared/validation/tournament/mappools";
 
 export default defineTournamentAccessHandler(async (event, { tournament }) => {
-  const body = await readValidatedBody(event, (input) => v.parse(mappoolCreateSchema, input));
+  const body = v.parse(mappoolCreateSchema, await event.req.json());
 
   const round = await db.query.tournamentRounds.findFirst({
     where: {
@@ -14,8 +16,8 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   });
 
   if (!round) {
-    throw createError({
-      statusCode: 404,
+    throw new HTTPError({
+      status: 404,
       message: "Round not found",
     });
   }
@@ -30,8 +32,8 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   });
 
   if (existingMappool) {
-    throw createError({
-      statusCode: 409,
+    throw new HTTPError({
+      status: 409,
       message: "Mappool is already configured for this round",
     });
   }

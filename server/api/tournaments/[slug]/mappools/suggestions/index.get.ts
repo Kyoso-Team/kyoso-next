@@ -1,5 +1,7 @@
+import { getQuery } from "nitro/h3";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
+import { defineProtectedTournamentHandler } from "~~/server/utils/handlers/protected/tournament.handler";
 
 const queryParamsSchema = v.partial(
   v.object({
@@ -8,7 +10,7 @@ const queryParamsSchema = v.partial(
 );
 
 export default defineProtectedTournamentHandler(async (event, { tournament }) => {
-  const queryParams = await getValidatedQuery(event, (query) => v.parse(queryParamsSchema, query));
+  const queryParams = v.parse(queryParamsSchema, getQuery(event));
 
   if (!queryParams.roundId && !tournament.activeRound) {
     return { mappool: null, entries: [] };

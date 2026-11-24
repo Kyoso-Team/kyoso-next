@@ -1,8 +1,9 @@
 import { useLogger } from "evlog/nitro";
-import type { EventHandlerRequest, H3Event } from "h3";
+import { defineHandler, type H3Event } from "h3";
+import { createError, getRouterParam } from "nuxt/server";
 import { db } from "~~/server/database/client";
 
-export async function getTournament<T extends EventHandlerRequest>(event: H3Event<T>) {
+export async function getTournament(event: H3Event) {
   const log = useLogger(event);
 
   const tournamentSlug = getRouterParam(event, "slug");
@@ -48,19 +49,15 @@ export async function getTournament<T extends EventHandlerRequest>(event: H3Even
   };
 }
 
-type TournamentHandler<T extends EventHandlerRequest, D> = (
-  event: H3Event<T>,
+type TournamentHandler<D> = (
+  event: H3Event,
   data: {
     tournament: Awaited<ReturnType<typeof getTournament>>;
   },
 ) => Promise<D>;
 
-export function defineTournamentHandler<T extends EventHandlerRequest, D>(
-  handler: TournamentHandler<T, D>,
-) {
-  return defineEventHandler({
-    handler: async (event) => {
-      return await handler(event, { tournament: await getTournament(event) });
-    },
+export function defineTournamentHandler<D>(handler: TournamentHandler<D>) {
+  return defineHandler(async (event) => {
+    return await handler(event, { tournament: await getTournament(event) });
   });
 }

@@ -1,14 +1,14 @@
+import { definePlugin } from "nitro";
+import { useKV } from "nitro/kv";
+import { useRuntimeConfig } from "nitro/runtime-config";
 import redisDriver from "unstorage/drivers/redis";
 
-export default defineNitroPlugin(() => {
-  const storage = useStorage();
+export default definePlugin(() => {
+  const storage = useKV();
 
   const driver = redisDriver({
     base: "redis",
-    host: useRuntimeConfig().redis.host,
-    port: useRuntimeConfig().redis.port ?? 6379,
-    password:
-      import.meta.env.NODE_ENV === "production" ? useRuntimeConfig().redis.password : undefined,
+    url: useRuntimeConfig().redis.url,
   });
 
   storage.mount("redis", driver);

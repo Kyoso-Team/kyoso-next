@@ -1,4 +1,7 @@
 import { eq, inArray } from "drizzle-orm";
+import { defineHandler } from "nitro";
+import { getQuery, HTTPError } from "nitro/h3";
+import { useRuntimeConfig } from "nitro/runtime-config";
 import { Ruleset } from "osu-api-v2-js";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
@@ -14,11 +17,12 @@ import { osuClient } from "~~/server/osu-client";
 import { isNonTournamentBadge } from "~~/server/utils/badge";
 import { pick } from "~~/server/utils/database";
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig();
 
-  const { userId } = await getValidatedQuery(event, (query) =>
-    v.parse(v.object({ userId: v.pipe(v.string(), v.toNumber()) }), query),
+  const { userId } = v.parse(
+    v.object({ userId: v.pipe(v.string(), v.toNumber()) }),
+    getQuery(event),
   );
 
   const osuUser = await osuClient.getUser(userId, Ruleset.osu);
@@ -30,7 +34,7 @@ export default defineEventHandler(async (event) => {
     .then((result) => result[0]);
 
   if (existingUser) {
-    throw createError({
+    throw new HTTPError({
       status: 409,
       message: "User already exists",
     });

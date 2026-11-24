@@ -1,4 +1,5 @@
 import { Discord } from "arctic";
+import { useRuntimeConfig } from "nitro/runtime-config";
 
 const runtimeConfig = useRuntimeConfig();
 

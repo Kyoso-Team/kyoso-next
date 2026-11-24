@@ -1,12 +1,15 @@
 import { generateState } from "arctic";
-import { redisStateKey } from "~~/server/utils/oauth";
+import { defineHandler } from "nitro";
+import { redirect } from "nitro/h3";
+import { useKV } from "nitro/kv";
+import { discordOAuth, redisStateKey } from "~~/server/utils/oauth";
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async () => {
   const state = generateState();
 
   const discordAuthUrl = discordOAuth.createAuthorizationURL(state, null, ["identify"]);
 
-  await useStorage("redis").setItem(redisStateKey("discord", state), 1, { ttl: 300 });
+  await useKV("redis").setItem(redisStateKey("discord", state), 1, { ttl: 300 });
 
-  await sendRedirect(event, discordAuthUrl.href, 302);
+  return redirect(discordAuthUrl.href, 302);
 });

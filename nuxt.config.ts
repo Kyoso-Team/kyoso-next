@@ -17,8 +17,8 @@ export default defineNuxtConfig({
   nitro: {
     preset: "bun",
   },
+  nitroLegacy: false,
   experimental: {
-    nitroAutoImports: true,
     typedPages: true,
     strictRouteTypes: true,
   },
@@ -92,9 +92,7 @@ export default defineNuxtConfig({
     osuClientSecret: process.env.OSU_CLIENT_SECRET,
     discordClientSecret: process.env.DISCORD_CLIENT_SECRET,
     redis: {
-      host: process.env.REDIS_HOST,
-      password: process.env.REDIS_PASSWORD,
-      port: +process.env.REDIS_PORT!,
+      url: "redis://localhost:6379",
     },
     s3: {
       accessKey: process.env.S3_ACCESS_KEY,
