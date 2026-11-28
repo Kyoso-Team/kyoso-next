@@ -79,15 +79,15 @@ const submitSuggestion = async () => {
 
 const { remove } = useRemoveMappoolSuggestion();
 
-const dndProvider = useDnDProvider();
+const openSheet = ref(false);
+
+const { status } = useDnD();
 
 watchEffect(() => {
-  if (dndProvider.state.value === "dragging") {
+  if (status.value === "dragging") {
     openSheet.value = true;
   }
 });
-
-const openSheet = ref(false);
 </script>
 
 <template>

@@ -130,7 +130,7 @@ const clearSuggestion = () => {
       suggestion && !locked ? () => ({ suggestionId: suggestion!.id, roundId }) : undefined
     "
     @drop="handleDrop"
-    class="col-span-full grid h-12 grid-cols-subgrid items-center rounded-md border-2 px-2 text-xs data-[assigned=false]:border-dashed"
+    class="col-span-full grid h-12 grid-cols-(--draft-rows-grid-cols) items-center gap-1.5 rounded-md border-2 px-2 text-xs data-[assigned=false]:border-dashed"
     :style="{
       borderColor: `${DEFAULT_MOD_COLOR_MAP[slot] ?? '#FFFFFF'}80`,
     }"

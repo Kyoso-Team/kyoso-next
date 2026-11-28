@@ -72,7 +72,6 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
         <TabsList>
           <TabsTrigger v-for="round in rounds?.toReversed()" :key="round.id" :value="round.id">
             {{ round.name }}
-            <Icon v-if="mappoolData?.finalizedAt !== null" name="fa7-solid:check"></Icon>
           </TabsTrigger>
         </TabsList>
         <Button :disabled="mappoolData?.finalizedAt !== null" size="sm" @click="configOpen = true">
@@ -88,7 +87,7 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
         <p v-if="!mappoolData" class="text-muted-foreground">
           This round has no mappool configured yet.
         </p>
-        <DnDProvider v-else>
+        <DnDProvider v-else overlay-fit="source" :drop-animation="{ duration: 0 }">
           <!-- <Transition
           mode="out-in"
           enter-from-class="opacity-0"

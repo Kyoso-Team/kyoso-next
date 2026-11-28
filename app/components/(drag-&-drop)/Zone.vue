@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { makeDraggable, makeDroppable } from "@vue-dnd-kit/core";
-import { usePointer, useMagicKeys } from "@vueuse/core";
+import { useMagicKeys } from "@vueuse/core";
 import { useTemplateRef, type HTMLAttributes } from "vue";
 
 const props = defineProps<{
@@ -22,32 +22,30 @@ const emit = defineEmits<{
 
 const zoneRef = useTemplateRef<HTMLElement>("zoneRef");
 
-const { isDragOver } = makeDroppable(zoneRef, {
-  events: {
-    onDrop: (e) => {
-      const entry = e.draggedItems.at(0);
-      if (!entry) return;
-      emit(
-        "drop",
-        entry.data as {
-          suggestionId: number;
-          roundId: number;
-        },
-      );
-    },
+const { isOver, isAccepting } = makeDroppable(zoneRef, {
+  accept: "suggestion",
+  onDrop: (e) => {
+    const entry = e.active.items.at(0);
+    if (!entry) return;
+    emit(
+      "drop",
+      entry.data as {
+        suggestionId: number;
+        roundId: number;
+      },
+    );
   },
 });
 
-const { pointerType } = usePointer();
-
 const { isDragging } = makeDraggable(zoneRef, {
+  type: "suggestion",
   disabled: computed(() => !props.dragData),
-  modifier: pointerType.value !== "touch" ? { keys: ["ControlLeft"], method: "some" } : undefined,
+  canDrag: (event) =>
+    !(event instanceof PointerEvent) || event.pointerType === "touch" || event.ctrlKey,
   activation: {
-    distance: 10,
+    mouse: { distance: 10 },
+    pen: { distance: 10 },
   },
-  // Necessary to make filled zone both draggable and droppable
-  placementMargins: {},
   data: () => props.dragData?.(),
 });
 
@@ -62,7 +60,7 @@ const { control } = useMagicKeys();
       cn(
         props.class,
         'zone',
-        isDragOver && 'zone--over',
+        isOver && isAccepting && 'zone--over',
         dragData !== undefined && control && 'cursor-move',
       )
     "
@@ -77,8 +75,6 @@ const { control } = useMagicKeys();
   transition:
     background-color 0.15s,
     border-color 0.15s;
-  touch-action: none;
-  user-select: none;
 }
 
 .zone--over {

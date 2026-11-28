@@ -183,12 +183,3 @@
     letter-spacing: var(--tracking-normal);
   }
 }
-
-/* The drag preview teleports a clone of the dragged row into body, wrapped in
-   a plain div inside .dnd-kit-preview (so `>` selectors never reach the clone).
-   Far from its parent grid, grid-cols-subgrid resolves to nothing and the row
-   collapses into a single implicit column. */
-.dnd-kit-preview .zone {
-  grid-template-columns: var(--draft-rows-grid-cols);
-  gap: 0.5rem;
-}

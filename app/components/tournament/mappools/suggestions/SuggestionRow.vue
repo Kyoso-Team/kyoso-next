@@ -66,12 +66,10 @@ const mod = computed(() => {
 const dragItem = useTemplateRef("dragItem");
 
 const { isDragging } = makeDraggable(dragItem, {
-  dragHandle: ".drag-handler",
+  id: () => props.entry.id,
+  type: "suggestion",
+  handle: ".drag-handler",
   disabled: computed(() => props.locked),
-  // modifier: {
-  //   keys: ["AltLeft"],
-  //   method: "every",
-  // },
   data: () => ({
     suggestionId: props.entry.id,
     roundId: props.roundId,
