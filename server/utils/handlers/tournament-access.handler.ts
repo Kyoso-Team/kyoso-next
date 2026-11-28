@@ -1,7 +1,6 @@
 import { and, eq, or, sql } from "drizzle-orm";
-import { useLogger } from "evlog";
-import type { H3Event } from "h3";
-import { getRouterParam, HTTPError } from "nitro/h3";
+import { useLogger } from "evlog/nitro";
+import { getRouterParam, HTTPError, type H3Event } from "nitro/h3";
 import { db } from "~~/server/database/client";
 import { tournamentAccess, tournaments } from "~~/server/database/schema";
 
@@ -43,14 +42,14 @@ export const validateTournamentAccess = async (session: SessionPayload, slug: st
 
   if (!result) {
     throw new HTTPError({
-      statusCode: 404,
+      status: 404,
       message: "Tournament does not exist",
     });
   }
 
   if (!result.hasAccess) {
     throw new HTTPError({
-      statusCode: 403,
+      status: 403,
       message: "Forbidden",
     });
   }
@@ -66,7 +65,7 @@ export function defineTournamentAccessHandler<D>(handler: TournamentAccessEventH
 
     if (!tournamentSlug) {
       throw new HTTPError({
-        statusCode: 400,
+        status: 400,
         message: "URL param 'slug' not defined",
       });
     }

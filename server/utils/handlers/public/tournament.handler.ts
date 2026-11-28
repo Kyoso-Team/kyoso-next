@@ -1,6 +1,5 @@
 import { useLogger } from "evlog/nitro";
-import { defineHandler, type H3Event } from "h3";
-import { createError, getRouterParam } from "nuxt/server";
+import { HTTPError, defineHandler, getRouterParam, type H3Event } from "nitro/h3";
 import { db } from "~~/server/database/client";
 
 export async function getTournament(event: H3Event) {
@@ -9,8 +8,8 @@ export async function getTournament(event: H3Event) {
   const tournamentSlug = getRouterParam(event, "slug");
 
   if (!tournamentSlug) {
-    throw createError({
-      statusCode: 400,
+    throw new HTTPError({
+      status: 400,
       message: "URL param 'slug' not defined",
     });
   }
@@ -37,8 +36,8 @@ export async function getTournament(event: H3Event) {
   });
 
   if (!tournament) {
-    throw createError({
-      statusCode: 404,
+    throw new HTTPError({
+      status: 404,
       message: "Tournament not found",
     });
   }

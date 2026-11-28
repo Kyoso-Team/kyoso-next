@@ -22,6 +22,8 @@ export default defineCachedHandler(
       },
     });
 
+    event.res.headers.set("content-type", "text/plain");
+
     return result?.fileContents;
   },
   {

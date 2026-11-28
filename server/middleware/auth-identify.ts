@@ -1,9 +1,9 @@
 import { createAuthMiddleware } from "evlog/better-auth";
-import { defineEventHandler } from "nitro/h3";
+import { defineHandler } from "nitro/h3";
 
 let identify: ReturnType<typeof createAuthMiddleware> | undefined;
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   identify ??= createAuthMiddleware(serverAuth(event), {
     exclude: ["/api/auth/**", "/api/public/**"],
     include: ["/api/**"],

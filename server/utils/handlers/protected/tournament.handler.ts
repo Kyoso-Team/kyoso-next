@@ -1,4 +1,4 @@
-import type { H3Event } from "h3";
+import type { H3Event } from "nitro/h3";
 import { getTournament } from "~~/server/utils/handlers/public/tournament.handler";
 
 import { defineProtectedEventHandler } from "../auth.handler";

@@ -1,4 +1,4 @@
-import { defineHandler, type H3Event } from "h3";
+import { defineHandler, type H3Event } from "nitro/h3";
 
 import type { AppSession } from "#nuxt-better-auth";
 
