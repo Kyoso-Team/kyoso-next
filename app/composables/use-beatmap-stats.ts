@@ -28,7 +28,7 @@ export const useBeatmapStats = (input: MaybeRefOrGetter<BeatmapStatsInput>) => {
 
   const { data: fileContents } = useQuery(() => ({
     key: ["beatmap-osu", resolved.value.beatmap.id],
-    query: () => $fetch<string>(`/api/beatmaps/${resolved.value.beatmap.id}`),
+    query: () => $fetch(`/api/beatmaps/${resolved.value.beatmap.id}`),
   }));
 
   const osuFile = shallowRef<Beatmap>();
