@@ -67,45 +67,47 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
     </NuxtLink>
   </template>
   <template v-else>
-    <div class="mt-2 flex items-center justify-between gap-2">
-      <Select v-model="selectedRoundId" :defaultValue="selectedRoundId">
-        <SelectTrigger class="w-56">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem v-for="round in rounds?.toReversed()" :value="round.id">
+    <Tabs v-model="selectedRoundId" v-slot="{ modelValue }" class="min-h-0 flex-1">
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <TabsList>
+          <TabsTrigger v-for="round in rounds?.toReversed()" :key="round.id" :value="round.id">
             {{ round.name }}
-          </SelectItem>
-        </SelectContent>
-      </Select>
-      <Button :disabled="mappoolData?.finalizedAt !== null" size="sm" @click="configOpen = true">
-        <Icon name="fa7-solid:gear" />
-        {{ mappoolData ? "Mappool configuration" : "Configure mappool" }}
-      </Button>
-    </div>
-    <template v-if="mappool.status === 'success'">
-      <p v-if="!mappoolData" class="text-muted-foreground">
-        This round has no mappool configured yet.
-      </p>
-      <DnDProvider v-else>
-        <!-- <Transition
+            <Icon v-if="mappoolData?.finalizedAt !== null" name="fa7-solid:check"></Icon>
+          </TabsTrigger>
+        </TabsList>
+        <Button :disabled="mappoolData?.finalizedAt !== null" size="sm" @click="configOpen = true">
+          <Icon name="fa7-solid:gear" />
+          {{ mappoolData ? "Mappool configuration" : "Configure mappool" }}
+        </Button>
+      </div>
+      <TabsContent
+        class="flex min-h-0 flex-1 flex-col"
+        v-if="modelValue && mappool.status === 'success'"
+        :value="modelValue"
+      >
+        <p v-if="!mappoolData" class="text-muted-foreground">
+          This round has no mappool configured yet.
+        </p>
+        <DnDProvider v-else>
+          <!-- <Transition
           mode="out-in"
           enter-from-class="opacity-0"
           leave-to-class="opacity-0"
           enter-active-class="transition-opacity duration-200"
           leave-active-class="transition-opacity duration-200"
         > -->
-        <TournamentMappoolsSuggestionsList
-          :key="selectedRoundId"
-          :roundId="selectedRoundId"
-          :mappoolId="mappoolData.id"
-          :mappoolSlots="mappoolData.mappoolSlots"
-          :mappoolSuggestions="mappoolEntries"
-          :finalizedAt="mappoolData.finalizedAt"
-        />
-        <!-- </Transition> -->
-      </DnDProvider>
-    </template>
+          <TournamentMappoolsSuggestionsList
+            :key="selectedRoundId"
+            :roundId="selectedRoundId"
+            :mappoolId="mappoolData.id"
+            :mappoolSlots="mappoolData.mappoolSlots"
+            :mappoolSuggestions="mappoolEntries"
+            :finalizedAt="mappoolData.finalizedAt"
+          />
+          <!-- </Transition> -->
+        </DnDProvider>
+      </TabsContent>
+    </Tabs>
 
     <Dialog v-model:open="configOpen">
       <DialogContent>
