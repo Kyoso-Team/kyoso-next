@@ -218,12 +218,12 @@ const agreedToRules = ref(false);
 
   <TournamentRegisterRankWarningDialog
     v-model:open="warningModalOpened"
-    :is-registering="isRegistering"
+    :isRegistering="isRegistering"
     @confirm="handleSignUp"
   />
   <TournamentRegisterRevokeConfirmDialog
     v-model:open="confirmModalOpened"
-    :is-revoking="isRevoking"
+    :isRevoking="isRevoking"
     @confirm="handleRevoke"
   />
 </template>

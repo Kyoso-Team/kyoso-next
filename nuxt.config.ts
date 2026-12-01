@@ -29,6 +29,7 @@ export default defineNuxtConfig({
         moduleResolution: "bundler",
       },
     },
+    shim: true,
   },
   routeRules: {
     "/tournaments/:slug/**": {
@@ -42,7 +43,7 @@ export default defineNuxtConfig({
     "evlog/nuxt",
     "@nuxt/icon",
     "@nuxt/image",
-    "@comark/nuxt",
+    "@comark/vue",
     "@pinia/colada-nuxt",
     "@pinia/nuxt",
     "@nuxtjs/better-auth",
@@ -100,6 +101,7 @@ export default defineNuxtConfig({
       endpointUrl: process.env.S3_ENDPOINT_URL,
       assetUrl: process.env.S3_ASSET_URL,
       region: process.env.S3_REGION,
+      bucket: "",
     },
   },
   shadcn: {

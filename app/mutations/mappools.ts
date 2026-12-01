@@ -22,7 +22,7 @@ export const configureMappoolMutation = defineMutationOptions(() => {
   const route = useRoute("tournaments-slug");
 
   return {
-    mutation: ({ roundId: _roundId, ...body }: ConfigureMappoolInput) =>
+    mutation: (body: ConfigureMappoolInput) =>
       $fetch(`/api/tournaments/${route.params.slug}/mappools`, {
         method: "POST",
         body,

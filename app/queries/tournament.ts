@@ -1,5 +1,7 @@
 import type { Tournament } from "~~/shared/validation/tournament";
 
+import { $fetch } from "#build/fetch";
+
 export const TOURNAMENT_QUERY_KEYS = {
   root: ["tournaments"] as const,
   bySlug: (slug: string) => [...TOURNAMENT_QUERY_KEYS.root, slug] as const,

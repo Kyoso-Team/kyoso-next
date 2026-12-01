@@ -5,6 +5,5 @@ import type serverAuth from "~~/server/auth.config";
 type ServerAuthConfig = ReturnType<typeof serverAuth>;
 
 export default defineClientAuth({
-  // @ts-expect-error
-  plugins: [customSessionClient<ServerAuthConfig>()],
+  plugins: [customSessionClient<{ options: ServerAuthConfig }>()],
 });

@@ -55,8 +55,6 @@ const items = [
   },
 ];
 
-console.log(route.path);
-
 const isSettingsPage = computed(() => route.path.includes("/settings"));
 </script>
 

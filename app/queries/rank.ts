@@ -1,3 +1,5 @@
+import { $fetch } from "#build/fetch";
+
 export const RANK_QUERY_KEYS = {
   root: ["ranks"] as const,
   myRanks: () => [...RANK_QUERY_KEYS.root, "my"] as const,
