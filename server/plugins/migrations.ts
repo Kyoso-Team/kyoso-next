@@ -1,7 +1,8 @@
-import { drizzle, Pool } from "drizzle-orm/postgres";
-import { migrate } from "drizzle-orm/postgres/migrator";
+import { drizzle } from "drizzle-orm/postgres-js";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { definePlugin } from "nitro";
 import { useRuntimeConfig } from "nitro/runtime-config";
+import Pool from "postgres";
 
 export default definePlugin(async () => {
   if (process.env.NODE_ENV === "production") {
@@ -19,7 +20,7 @@ async function runMigrations() {
 
   console.info("Starting database migrations...");
 
-  const client = new Pool(dbUrl);
+  const client = Pool(dbUrl, { max: 1 });
   const db = drizzle({ client });
 
   try {
