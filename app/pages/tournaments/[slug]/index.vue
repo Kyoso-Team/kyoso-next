@@ -89,62 +89,73 @@ const getStageStatusStyles = (startDate: string, endDate: string) => {
         </CardContent>
       </Card>
       <Card class="size-full w-full lg:w-1/4">
-        <CardContent class="flex max-h-full flex-col space-y-6">
-          <div class="flex flex-col gap-2">
-            <div v-if="isLoading" class="mx-auto flex justify-center">
-              <Spinner />
-            </div>
-            <template v-if="registerData.status === 'success'">
-              <TournamentRegisterPanel
-                :tournament="tournament.data"
-                :registration="registerData.data"
-              />
-              <TournamentStaffApplicationPanel />
-            </template>
-          </div>
-
+        <CardContent class="flex max-h-full flex-1 flex-col space-y-6">
           <div
-            class="bg-accent text-accent-foreground flex min-h-0 flex-1 flex-col gap-3 overflow-hidden rounded-md p-3"
+            class="flex h-full flex-col items-center justify-center gap-2"
+            v-if="!tournament.data.type"
           >
-            <Tabs default-value="dates" class="flex min-h-0 flex-1 flex-col">
-              <TabsList class="w-full">
-                <TabsTrigger value="dates" class="flex-1">
-                  <Icon name="fa7-solid:calendar" size="16" />
-                  <span>Dates</span>
-                </TabsTrigger>
-                <TabsTrigger v-if="tournament.data.links.length > 0" value="links" class="flex-1">
-                  <Icon name="fa7-solid:link" size="16" />
-                  <span>Links</span>
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="dates" class="min-h-0 overflow-auto">
-                <ul class="flex w-full flex-col space-y-1">
-                  <li
-                    v-for="date in dates"
-                    :key="date.label"
-                    :class="
-                      cn(
-                        'flex flex-col gap-0.5 rounded-md p-2 text-sm',
-                        getStageStatusStyles(
-                          date.start ?? new Date().toDateString(),
-                          date.end ?? new Date().toDateString(),
-                        ),
-                      )
-                    "
-                  >
-                    <span class="font-semibold">{{ date.label }}</span>
-                    <span
-                      >{{ dayjs(date.start).format("YYYY/MM/DD") }} -
-                      {{ dayjs(date.end).format("YYYY/MM/DD") }}</span
-                    >
-                  </li>
-                </ul>
-              </TabsContent>
-              <TabsContent value="links">
-                <TournamentLinks :links="tournament.data.links" />
-              </TabsContent>
-            </Tabs>
+            <span>Tournament is unconfigured</span>
+            <NuxtLink :to="`/tournaments/${slug}/settings`">
+              <Button>Go to settings</Button>
+            </NuxtLink>
           </div>
+          <template v-else>
+            <div class="flex flex-col gap-2">
+              <div v-if="isLoading" class="mx-auto flex justify-center">
+                <Spinner />
+              </div>
+              <template v-if="registerData.status === 'success'">
+                <TournamentRegisterPanel
+                  :tournament="tournament.data"
+                  :registration="registerData.data"
+                />
+                <TournamentStaffApplicationPanel />
+              </template>
+            </div>
+
+            <div
+              class="bg-accent text-accent-foreground flex min-h-0 flex-1 flex-col gap-3 overflow-hidden rounded-md p-3"
+            >
+              <Tabs default-value="dates" class="flex min-h-0 flex-1 flex-col">
+                <TabsList class="w-full">
+                  <TabsTrigger value="dates" class="flex-1">
+                    <Icon name="fa7-solid:calendar" size="16" />
+                    <span>Dates</span>
+                  </TabsTrigger>
+                  <TabsTrigger v-if="tournament.data.links.length > 0" value="links" class="flex-1">
+                    <Icon name="fa7-solid:link" size="16" />
+                    <span>Links</span>
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="dates" class="min-h-0 overflow-auto">
+                  <ul class="flex w-full flex-col space-y-1">
+                    <li
+                      v-for="date in dates"
+                      :key="date.label"
+                      :class="
+                        cn(
+                          'flex flex-col gap-0.5 rounded-md p-2 text-sm',
+                          getStageStatusStyles(
+                            date.start ?? new Date().toDateString(),
+                            date.end ?? new Date().toDateString(),
+                          ),
+                        )
+                      "
+                    >
+                      <span class="font-semibold">{{ date.label }}</span>
+                      <span
+                        >{{ dayjs(date.start).format("YYYY/MM/DD") }} -
+                        {{ dayjs(date.end).format("YYYY/MM/DD") }}</span
+                      >
+                    </li>
+                  </ul>
+                </TabsContent>
+                <TabsContent value="links">
+                  <TournamentLinks :links="tournament.data.links" />
+                </TabsContent>
+              </Tabs>
+            </div>
+          </template>
         </CardContent>
       </Card>
     </div>

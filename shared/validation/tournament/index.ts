@@ -48,12 +48,25 @@ export const updateTournamentSchema = v.pipe(
     if (!dataset.typed) return;
 
     const { maxTeamSize, minTeamSize, type } = dataset.value;
-    const hasMaxTeamSize = maxTeamSize != null;
-    const hasMinTeamSize = minTeamSize != null;
-    const hasBothTeamSizes = hasMaxTeamSize && hasMinTeamSize;
+    const hasBothTeamSizes = typeof maxTeamSize === "number" && typeof minTeamSize === "number";
     const isTeamTournament = type === "teams";
 
-    const addIssueFor = (key: "maxTeamSize" | "minTeamSize", message: string) => {
+    for (const [key, size, label] of [
+      ["maxTeamSize", maxTeamSize, "Max"],
+      ["minTeamSize", minTeamSize, "Min"],
+    ] as const) {
+      let message: string | undefined;
+
+      if (typeof size !== "number") {
+        if (isTeamTournament) message = "Team size required";
+      } else if (hasBothTeamSizes && !isTeamTournament) {
+        message = "Solo tournaments cannot have a team size";
+      } else if (hasBothTeamSizes && size <= 1) {
+        message = `${label} team size must be greater than 1`;
+      }
+
+      if (!message) continue;
+
       addIssue({
         message,
         path: [
@@ -66,26 +79,11 @@ export const updateTournamentSchema = v.pipe(
           },
         ],
       });
-    };
-
-    if (hasBothTeamSizes && !isTeamTournament) {
-      addIssueFor("maxTeamSize", "Solo tournaments cannot have a team size");
-      addIssueFor("minTeamSize", "Solo tournaments cannot have a team size");
-    }
-
-    if (isTeamTournament && !hasBothTeamSizes) {
-      if (!hasMaxTeamSize) addIssueFor("maxTeamSize", "Team size required");
-      if (!hasMinTeamSize) addIssueFor("minTeamSize", "Team size required");
-    }
-
-    if (hasBothTeamSizes && (maxTeamSize <= 1 || minTeamSize <= 1)) {
-      if (maxTeamSize <= 1) addIssueFor("maxTeamSize", "Max team size must be greater than 1");
-      if (minTeamSize <= 1) addIssueFor("minTeamSize", "Min team size must be greater than 1");
     }
   }),
   v.forward(
     v.check((input) => {
-      if (!input.isOpenRank) {
+      if (!input.isOpenRank && input.type) {
         return input.lowerRankLimit !== null;
       }
       return true;

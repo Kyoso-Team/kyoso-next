@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { HTTPError } from "nitro/h3";
+import { createEvlogError } from "evlog";
 import * as v from "valibot";
 import { db } from "~~/server/database/client";
 import { tournaments } from "~~/server/database/schema";
@@ -23,9 +23,11 @@ export default defineTournamentAccessHandler(async (event, { tournament }) => {
   const validatedTournament = v.safeParse(updateTournamentSchema, tournamentEntry);
 
   if (!validatedTournament.success) {
-    throw new HTTPError({
-      status: 500,
-      message: `Something went wrong, please report the issue to the developer`,
+    throw createEvlogError({
+      status: 422,
+      code: "VALIDATION_ERROR",
+      message: "Tournament data is invalid",
+      internal: { issues: validatedTournament.issues },
     });
   }
 
