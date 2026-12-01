@@ -1,4 +1,4 @@
-import { drizzle } from "drizzle-orm/postgres-js";
+import { drizzle } from "drizzle-orm/postgres";
 import { EnhancedQueryLogger } from "drizzle-query-logger";
 
 import { relations } from "./relations.ts";

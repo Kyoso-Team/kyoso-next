@@ -1,0 +1,4556 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2f12909e-9099-4b68-81d9-307af3145a62",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "staff_roles"],
+      "writes": [
+        "s|enum|public.staff_roles",
+        "n|enum|public.staff_roles",
+        "e|enum|public.staff_roles",
+        "n|type|public.staff_roles"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "tournament_date_type"],
+      "writes": [
+        "s|enum|public.tournament_date_type",
+        "n|enum|public.tournament_date_type",
+        "e|enum|public.tournament_date_type",
+        "n|type|public.tournament_date_type"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "tournament_stage_type"],
+      "writes": [
+        "s|enum|public.tournament_stage_type",
+        "n|enum|public.tournament_stage_type",
+        "e|enum|public.tournament_stage_type",
+        "n|type|public.tournament_stage_type"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "tournament_type"],
+      "writes": [
+        "s|enum|public.tournament_type",
+        "n|enum|public.tournament_type",
+        "e|enum|public.tournament_type",
+        "n|type|public.tournament_type"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": ["enum", "public", "win_condition"],
+      "writes": [
+        "s|enum|public.win_condition",
+        "n|enum|public.win_condition",
+        "e|enum|public.win_condition",
+        "n|type|public.win_condition"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "account"],
+      "writes": [
+        "s|tbl|public.account",
+        "n|tbl|public.account",
+        "e|tbl|public.account",
+        "n|rel|public.account",
+        "n|type|public.account",
+        "n|rel|public.account_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "badge"],
+      "writes": [
+        "s|tbl|public.badge",
+        "n|tbl|public.badge",
+        "e|tbl|public.badge",
+        "n|rel|public.badge",
+        "n|type|public.badge",
+        "n|rel|public.badge_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "beatmaps"],
+      "writes": [
+        "s|tbl|public.beatmaps",
+        "n|tbl|public.beatmaps",
+        "e|tbl|public.beatmaps",
+        "n|rel|public.beatmaps",
+        "n|type|public.beatmaps",
+        "n|rel|public.beatmaps_pkey",
+        "n|rel|public.beatmaps_beatmap_id_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "country"],
+      "writes": [
+        "s|tbl|public.country",
+        "n|tbl|public.country",
+        "e|tbl|public.country",
+        "n|rel|public.country",
+        "n|type|public.country",
+        "n|rel|public.country_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "discord_user"],
+      "writes": [
+        "s|tbl|public.discord_user",
+        "n|tbl|public.discord_user",
+        "e|tbl|public.discord_user",
+        "n|rel|public.discord_user",
+        "n|type|public.discord_user",
+        "n|rel|public.discord_user_pkey",
+        "n|rel|public.discord_user_discord_id_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "osu_beatmap_file"],
+      "writes": [
+        "s|tbl|public.osu_beatmap_file",
+        "n|tbl|public.osu_beatmap_file",
+        "e|tbl|public.osu_beatmap_file",
+        "n|rel|public.osu_beatmap_file",
+        "n|type|public.osu_beatmap_file",
+        "n|rel|public.osu_beatmap_file_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "session"],
+      "writes": [
+        "s|tbl|public.session",
+        "n|tbl|public.session",
+        "e|tbl|public.session",
+        "n|rel|public.session",
+        "n|type|public.session",
+        "n|rel|public.session_pkey",
+        "n|rel|public.session_token_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_access"],
+      "writes": [
+        "s|tbl|public.tournament_access",
+        "n|tbl|public.tournament_access",
+        "e|tbl|public.tournament_access",
+        "n|rel|public.tournament_access",
+        "n|type|public.tournament_access",
+        "n|rel|public.tournament_access_pkey"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.staff_roles"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_date"],
+      "writes": [
+        "s|tbl|public.tournament_date",
+        "n|tbl|public.tournament_date",
+        "e|tbl|public.tournament_date",
+        "n|rel|public.tournament_date",
+        "n|type|public.tournament_date",
+        "n|rel|public.tournament_date_pkey"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.tournament_date_type"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_mappool"],
+      "writes": [
+        "s|tbl|public.tournament_mappool",
+        "n|tbl|public.tournament_mappool",
+        "e|tbl|public.tournament_mappool",
+        "n|rel|public.tournament_mappool",
+        "n|type|public.tournament_mappool",
+        "n|rel|public.tournament_mappool_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_mappool_entry"],
+      "writes": [
+        "s|tbl|public.tournament_mappool_entry",
+        "n|tbl|public.tournament_mappool_entry",
+        "e|tbl|public.tournament_mappool_entry",
+        "n|rel|public.tournament_mappool_entry",
+        "n|type|public.tournament_mappool_entry",
+        "n|rel|public.tournament_mappool_entry_pkey"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.win_condition"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_participant"],
+      "writes": [
+        "s|tbl|public.tournament_participant",
+        "n|tbl|public.tournament_participant",
+        "e|tbl|public.tournament_participant",
+        "n|rel|public.tournament_participant",
+        "n|type|public.tournament_participant",
+        "n|rel|public.tournament_participant_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_round"],
+      "writes": [
+        "s|tbl|public.tournament_round",
+        "n|tbl|public.tournament_round",
+        "e|tbl|public.tournament_round",
+        "n|rel|public.tournament_round",
+        "n|type|public.tournament_round",
+        "n|rel|public.tournament_round_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_staff_application"],
+      "writes": [
+        "s|tbl|public.tournament_staff_application",
+        "n|tbl|public.tournament_staff_application",
+        "e|tbl|public.tournament_staff_application",
+        "n|rel|public.tournament_staff_application",
+        "n|type|public.tournament_staff_application",
+        "n|rel|public.tournament_staff_application_pkey"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.staff_roles"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament_team"],
+      "writes": [
+        "s|tbl|public.tournament_team",
+        "n|tbl|public.tournament_team",
+        "e|tbl|public.tournament_team",
+        "n|rel|public.tournament_team",
+        "n|type|public.tournament_team",
+        "n|rel|public.tournament_team_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "tournament"],
+      "writes": [
+        "s|tbl|public.tournament",
+        "n|tbl|public.tournament",
+        "e|tbl|public.tournament",
+        "n|rel|public.tournament",
+        "n|type|public.tournament",
+        "n|rel|public.tournament_pkey",
+        "n|rel|public.tournament_slug_key"
+      ],
+      "reads": ["n|sch|public", "n|enum|public.tournament_type"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "user_badge"],
+      "writes": [
+        "s|tbl|public.user_badge",
+        "n|tbl|public.user_badge",
+        "e|tbl|public.user_badge",
+        "n|rel|public.user_badge",
+        "n|type|public.user_badge",
+        "n|rel|public.user_badge_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "user_rank"],
+      "writes": [
+        "s|tbl|public.user_rank",
+        "n|tbl|public.user_rank",
+        "e|tbl|public.user_rank",
+        "n|rel|public.user_rank",
+        "n|type|public.user_rank",
+        "n|rel|public.user_rank_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "user"],
+      "writes": [
+        "s|tbl|public.user",
+        "n|tbl|public.user",
+        "e|tbl|public.user",
+        "n|rel|public.user",
+        "n|type|public.user",
+        "n|rel|public.user_pkey",
+        "n|rel|public.user_osu_id_key",
+        "n|rel|public.user_email_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "verification"],
+      "writes": [
+        "s|tbl|public.verification",
+        "n|tbl|public.verification",
+        "e|tbl|public.verification",
+        "n|rel|public.verification",
+        "n|type|public.verification",
+        "n|rel|public.verification_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "account", "account_user_id_index"],
+      "writes": [
+        "s|idx|public.account_user_id_index",
+        "n|idx|public.account_user_id_index",
+        "e|idx|public.account_user_id_index",
+        "n|rel|public.account_user_id_index"
+      ],
+      "reads": ["n|tbl|public.account", "n|sch|public", "n|col|public.account.user_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "badge", "badge_img_file_name_index"],
+      "writes": [
+        "s|idx|public.badge_img_file_name_index",
+        "n|idx|public.badge_img_file_name_index",
+        "e|idx|public.badge_img_file_name_index",
+        "n|rel|public.badge_img_file_name_index"
+      ],
+      "reads": ["n|tbl|public.badge", "n|sch|public", "n|col|public.badge.img_file_name"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "beatmaps", "idx_beatmap_beatmapId"],
+      "writes": [
+        "s|idx|public.idx_beatmap_beatmapId",
+        "n|idx|public.idx_beatmap_beatmapId",
+        "e|idx|public.idx_beatmap_beatmapId",
+        "n|rel|public.idx_beatmap_beatmapId"
+      ],
+      "reads": ["n|tbl|public.beatmaps", "n|sch|public", "n|col|public.beatmaps.beatmap_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "beatmaps", "idx_beatmap_checksum"],
+      "writes": [
+        "s|idx|public.idx_beatmap_checksum",
+        "n|idx|public.idx_beatmap_checksum",
+        "e|idx|public.idx_beatmap_checksum",
+        "n|rel|public.idx_beatmap_checksum"
+      ],
+      "reads": ["n|tbl|public.beatmaps", "n|sch|public", "n|col|public.beatmaps.checksum"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "session", "session_user_id_index"],
+      "writes": [
+        "s|idx|public.session_user_id_index",
+        "n|idx|public.session_user_id_index",
+        "e|idx|public.session_user_id_index",
+        "n|rel|public.session_user_id_index"
+      ],
+      "reads": ["n|tbl|public.session", "n|sch|public", "n|col|public.session.user_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_date",
+        "udx_tournament_id_tournament_date_label"
+      ],
+      "writes": [
+        "s|idx|public.udx_tournament_id_tournament_date_label",
+        "n|idx|public.udx_tournament_id_tournament_date_label",
+        "e|idx|public.udx_tournament_id_tournament_date_label",
+        "n|rel|public.udx_tournament_id_tournament_date_label"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_date",
+        "n|sch|public",
+        "n|col|public.tournament_date.label",
+        "n|col|public.tournament_date.tournament_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "tournament_date", "idx_tournament_start_date"],
+      "writes": [
+        "s|idx|public.idx_tournament_start_date",
+        "n|idx|public.idx_tournament_start_date",
+        "e|idx|public.idx_tournament_start_date",
+        "n|rel|public.idx_tournament_start_date"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_date",
+        "n|sch|public",
+        "n|col|public.tournament_date.tournament_id",
+        "n|col|public.tournament_date.start_date"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_mappool_entry",
+        "udx_tournament_mappool_entry_beatmap_id"
+      ],
+      "writes": [
+        "s|idx|public.udx_tournament_mappool_entry_beatmap_id",
+        "n|idx|public.udx_tournament_mappool_entry_beatmap_id",
+        "e|idx|public.udx_tournament_mappool_entry_beatmap_id",
+        "n|rel|public.udx_tournament_mappool_entry_beatmap_id"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool_entry",
+        "n|sch|public",
+        "n|col|public.tournament_mappool_entry.tournament_mappool_id",
+        "n|col|public.tournament_mappool_entry.beatmap_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_mappool_entry",
+        "udx_tournament_mappool_entry_slot_position"
+      ],
+      "writes": [
+        "s|idx|public.udx_tournament_mappool_entry_slot_position",
+        "n|idx|public.udx_tournament_mappool_entry_slot_position",
+        "e|idx|public.udx_tournament_mappool_entry_slot_position",
+        "n|rel|public.udx_tournament_mappool_entry_slot_position"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool_entry",
+        "n|sch|public",
+        "n|col|public.tournament_mappool_entry.tournament_mappool_id",
+        "n|col|public.tournament_mappool_entry.slot",
+        "n|col|public.tournament_mappool_entry.position"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_participant",
+        "udx_tournament_participants_tournament_id_osu_id"
+      ],
+      "writes": [
+        "s|idx|public.udx_tournament_participants_tournament_id_osu_id",
+        "n|idx|public.udx_tournament_participants_tournament_id_osu_id",
+        "e|idx|public.udx_tournament_participants_tournament_id_osu_id",
+        "n|rel|public.udx_tournament_participants_tournament_id_osu_id"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|col|public.tournament_participant.tournament_id",
+        "n|col|public.tournament_participant.osu_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_participant",
+        "udx_tournament_participants_tournament_id_user_id"
+      ],
+      "writes": [
+        "s|idx|public.udx_tournament_participants_tournament_id_user_id",
+        "n|idx|public.udx_tournament_participants_tournament_id_user_id",
+        "e|idx|public.udx_tournament_participants_tournament_id_user_id",
+        "n|rel|public.udx_tournament_participants_tournament_id_user_id"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|col|public.tournament_participant.tournament_id",
+        "n|col|public.tournament_participant.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "tournament_round", "udx_tournament_round_qualifier"],
+      "writes": [
+        "s|idx|public.udx_tournament_round_qualifier",
+        "n|idx|public.udx_tournament_round_qualifier",
+        "e|idx|public.udx_tournament_round_qualifier",
+        "n|rel|public.udx_tournament_round_qualifier"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_round",
+        "n|sch|public",
+        "n|col|public.tournament_round.tournament_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_staff_application",
+        "idx_tournament_staff_application_user_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_tournament_staff_application_user_id",
+        "n|idx|public.idx_tournament_staff_application_user_id",
+        "e|idx|public.idx_tournament_staff_application_user_id",
+        "n|rel|public.idx_tournament_staff_application_user_id"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_application",
+        "n|sch|public",
+        "n|col|public.tournament_staff_application.tournament_id",
+        "n|col|public.tournament_staff_application.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_team",
+        "udx_teams_tournament_id_team_name"
+      ],
+      "writes": [
+        "s|idx|public.udx_teams_tournament_id_team_name",
+        "n|idx|public.udx_teams_tournament_id_team_name",
+        "e|idx|public.udx_teams_tournament_id_team_name",
+        "n|rel|public.udx_teams_tournament_id_team_name"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_team",
+        "n|sch|public",
+        "n|col|public.tournament_team.tournament_id",
+        "n|col|public.tournament_team.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_team",
+        "udx_tournament_team_id_tournament_id"
+      ],
+      "writes": [
+        "s|idx|public.udx_tournament_team_id_tournament_id",
+        "n|idx|public.udx_tournament_team_id_tournament_id",
+        "e|idx|public.udx_tournament_team_id_tournament_id",
+        "n|rel|public.udx_tournament_team_id_tournament_id"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_team",
+        "n|sch|public",
+        "n|col|public.tournament_team.id",
+        "n|col|public.tournament_team.tournament_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "tournament", "idx_tournament_deleted_at"],
+      "writes": [
+        "s|idx|public.idx_tournament_deleted_at",
+        "n|idx|public.idx_tournament_deleted_at",
+        "e|idx|public.idx_tournament_deleted_at",
+        "n|rel|public.idx_tournament_deleted_at"
+      ],
+      "reads": ["n|tbl|public.tournament", "n|sch|public", "n|col|public.tournament.deleted_at"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "tournament", "idx_tournament_name"],
+      "writes": [
+        "s|idx|public.idx_tournament_name",
+        "n|idx|public.idx_tournament_name",
+        "e|idx|public.idx_tournament_name",
+        "n|rel|public.idx_tournament_name"
+      ],
+      "reads": ["n|tbl|public.tournament", "n|sch|public", "n|col|public.tournament.name"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "user_badge", "user_badge_user_id_index"],
+      "writes": [
+        "s|idx|public.user_badge_user_id_index",
+        "n|idx|public.user_badge_user_id_index",
+        "e|idx|public.user_badge_user_id_index",
+        "n|rel|public.user_badge_user_id_index"
+      ],
+      "reads": ["n|tbl|public.user_badge", "n|sch|public", "n|col|public.user_badge.user_id"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "verification", "verification_identifier_index"],
+      "writes": [
+        "s|idx|public.verification_identifier_index",
+        "n|idx|public.verification_identifier_index",
+        "e|idx|public.verification_identifier_index",
+        "n|rel|public.verification_identifier_index"
+      ],
+      "reads": ["n|tbl|public.verification", "n|sch|public", "n|col|public.verification.identifier"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "account"],
+      "writes": [
+        "s|fk|public.account.account_user_id_user_id_fkey",
+        "n|fk|public.account.account_user_id_user_id_fkey",
+        "e|fk|public.account.account_user_id_user_id_fkey",
+        "n|con|public.account.account_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.account.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "discord_user"],
+      "writes": [
+        "s|fk|public.discord_user.discord_user_user_id_user_id_fkey",
+        "n|fk|public.discord_user.discord_user_user_id_user_id_fkey",
+        "e|fk|public.discord_user.discord_user_user_id_user_id_fkey",
+        "n|con|public.discord_user.discord_user_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.discord_user",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.discord_user.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "osu_beatmap_file"],
+      "writes": [
+        "s|fk|public.osu_beatmap_file.osu_beatmap_file_beatmap_id_beatmaps_id_fkey",
+        "n|fk|public.osu_beatmap_file.osu_beatmap_file_beatmap_id_beatmaps_id_fkey",
+        "e|fk|public.osu_beatmap_file.osu_beatmap_file_beatmap_id_beatmaps_id_fkey",
+        "n|con|public.osu_beatmap_file.osu_beatmap_file_beatmap_id_beatmaps_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.osu_beatmap_file",
+        "n|sch|public",
+        "n|tbl|public.beatmaps",
+        "n|sch|public",
+        "n|col|public.osu_beatmap_file.beatmap_id",
+        "n|col|public.beatmaps.id",
+        "e|uniqueness|public.beatmaps.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "session"],
+      "writes": [
+        "s|fk|public.session.session_user_id_user_id_fkey",
+        "n|fk|public.session.session_user_id_user_id_fkey",
+        "e|fk|public.session.session_user_id_user_id_fkey",
+        "n|con|public.session.session_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.session",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.session.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_access"],
+      "writes": [
+        "s|fk|public.tournament_access.tournament_access_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_access.tournament_access_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_access.tournament_access_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_access.tournament_access_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_access",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_access.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_access"],
+      "writes": [
+        "s|fk|public.tournament_access.tournament_access_user_id_user_id_fkey",
+        "n|fk|public.tournament_access.tournament_access_user_id_user_id_fkey",
+        "e|fk|public.tournament_access.tournament_access_user_id_user_id_fkey",
+        "n|con|public.tournament_access.tournament_access_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_access",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_access.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_date"],
+      "writes": [
+        "s|fk|public.tournament_date.tournament_date_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_date.tournament_date_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_date.tournament_date_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_date.tournament_date_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_date",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_date.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_mappool"],
+      "writes": [
+        "s|fk|public.tournament_mappool.tournament_mappool_round_id_tournament_round_id_fkey",
+        "n|fk|public.tournament_mappool.tournament_mappool_round_id_tournament_round_id_fkey",
+        "e|fk|public.tournament_mappool.tournament_mappool_round_id_tournament_round_id_fkey",
+        "n|con|public.tournament_mappool.tournament_mappool_round_id_tournament_round_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool",
+        "n|sch|public",
+        "n|tbl|public.tournament_round",
+        "n|sch|public",
+        "n|col|public.tournament_mappool.round_id",
+        "n|col|public.tournament_round.id",
+        "e|uniqueness|public.tournament_round.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_mappool_entry"],
+      "writes": [
+        "s|fk|public.tournament_mappool_entry.tournament_mappool_entry_9K9pbtyYe53P_fkey",
+        "n|fk|public.tournament_mappool_entry.tournament_mappool_entry_9K9pbtyYe53P_fkey",
+        "e|fk|public.tournament_mappool_entry.tournament_mappool_entry_9K9pbtyYe53P_fkey",
+        "n|con|public.tournament_mappool_entry.tournament_mappool_entry_9K9pbtyYe53P_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool_entry",
+        "n|sch|public",
+        "n|tbl|public.tournament_mappool",
+        "n|sch|public",
+        "n|col|public.tournament_mappool_entry.tournament_mappool_id",
+        "n|col|public.tournament_mappool.id",
+        "e|uniqueness|public.tournament_mappool.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_mappool_entry"],
+      "writes": [
+        "s|fk|public.tournament_mappool_entry.tournament_mappool_entry_beatmap_id_beatmaps_id_fkey",
+        "n|fk|public.tournament_mappool_entry.tournament_mappool_entry_beatmap_id_beatmaps_id_fkey",
+        "e|fk|public.tournament_mappool_entry.tournament_mappool_entry_beatmap_id_beatmaps_id_fkey",
+        "n|con|public.tournament_mappool_entry.tournament_mappool_entry_beatmap_id_beatmaps_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool_entry",
+        "n|sch|public",
+        "n|tbl|public.beatmaps",
+        "n|sch|public",
+        "n|col|public.tournament_mappool_entry.beatmap_id",
+        "n|col|public.beatmaps.id",
+        "e|uniqueness|public.beatmaps.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_mappool_entry"],
+      "writes": [
+        "s|fk|public.tournament_mappool_entry.tournament_mappool_entry_submitted_by_user_id_user_id_fkey",
+        "n|fk|public.tournament_mappool_entry.tournament_mappool_entry_submitted_by_user_id_user_id_fkey",
+        "e|fk|public.tournament_mappool_entry.tournament_mappool_entry_submitted_by_user_id_user_id_fkey",
+        "n|con|public.tournament_mappool_entry.tournament_mappool_entry_submitted_by_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool_entry",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_mappool_entry.submitted_by_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_participant"],
+      "writes": [
+        "s|fk|public.tournament_participant.tournament_participant_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_participant.tournament_participant_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_participant.tournament_participant_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_participant.tournament_participant_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_participant.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_participant"],
+      "writes": [
+        "s|fk|public.tournament_participant.tournament_participant_user_id_user_id_fkey",
+        "n|fk|public.tournament_participant.tournament_participant_user_id_user_id_fkey",
+        "e|fk|public.tournament_participant.tournament_participant_user_id_user_id_fkey",
+        "n|con|public.tournament_participant.tournament_participant_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_participant.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_participant"],
+      "writes": [
+        "s|fk|public.tournament_participant.tournament_participant_country_code_country_code_fkey",
+        "n|fk|public.tournament_participant.tournament_participant_country_code_country_code_fkey",
+        "e|fk|public.tournament_participant.tournament_participant_country_code_country_code_fkey",
+        "n|con|public.tournament_participant.tournament_participant_country_code_country_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|tbl|public.country",
+        "n|sch|public",
+        "n|col|public.tournament_participant.country_code",
+        "n|col|public.country.code",
+        "e|uniqueness|public.country.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_participant"],
+      "writes": [
+        "s|fk|public.tournament_participant.tournament_participant_iroYwINADbIJ_fkey",
+        "n|fk|public.tournament_participant.tournament_participant_iroYwINADbIJ_fkey",
+        "e|fk|public.tournament_participant.tournament_participant_iroYwINADbIJ_fkey",
+        "n|con|public.tournament_participant.tournament_participant_iroYwINADbIJ_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|tbl|public.tournament_team",
+        "n|sch|public",
+        "n|col|public.tournament_participant.tournament_team_id",
+        "n|col|public.tournament_team.id",
+        "e|uniqueness|public.tournament_team.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_participant"],
+      "writes": [
+        "s|fk|public.tournament_participant.tournament_participant_BADvt4wvSotb_fkey",
+        "n|fk|public.tournament_participant.tournament_participant_BADvt4wvSotb_fkey",
+        "e|fk|public.tournament_participant.tournament_participant_BADvt4wvSotb_fkey",
+        "n|con|public.tournament_participant.tournament_participant_BADvt4wvSotb_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_participant",
+        "n|sch|public",
+        "n|tbl|public.tournament_team",
+        "n|sch|public",
+        "n|col|public.tournament_participant.tournament_id",
+        "n|col|public.tournament_participant.tournament_team_id",
+        "n|col|public.tournament_team.id",
+        "n|col|public.tournament_team.tournament_id",
+        "e|uniqueness|public.tournament_team.id.tournament_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_round"],
+      "writes": [
+        "s|fk|public.tournament_round.tournament_round_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_round.tournament_round_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_round.tournament_round_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_round.tournament_round_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_round",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_round.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_staff_application"],
+      "writes": [
+        "s|fk|public.tournament_staff_application.tournament_staff_application_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_staff_application.tournament_staff_application_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_staff_application.tournament_staff_application_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_staff_application.tournament_staff_application_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_application",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_staff_application.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_staff_application"],
+      "writes": [
+        "s|fk|public.tournament_staff_application.tournament_staff_application_user_id_user_id_fkey",
+        "n|fk|public.tournament_staff_application.tournament_staff_application_user_id_user_id_fkey",
+        "e|fk|public.tournament_staff_application.tournament_staff_application_user_id_user_id_fkey",
+        "n|con|public.tournament_staff_application.tournament_staff_application_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_application",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_staff_application.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_team"],
+      "writes": [
+        "s|fk|public.tournament_team.tournament_team_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_team.tournament_team_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_team.tournament_team_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_team.tournament_team_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_team",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_team.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament_team"],
+      "writes": [
+        "s|fk|public.tournament_team.tournament_team_captain_user_id_user_id_fkey",
+        "n|fk|public.tournament_team.tournament_team_captain_user_id_user_id_fkey",
+        "e|fk|public.tournament_team.tournament_team_captain_user_id_user_id_fkey",
+        "n|con|public.tournament_team.tournament_team_captain_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_team",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_team.captain_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "tournament"],
+      "writes": [
+        "s|fk|public.tournament.tournament_host_user_id_user_id_fkey",
+        "n|fk|public.tournament.tournament_host_user_id_user_id_fkey",
+        "e|fk|public.tournament.tournament_host_user_id_user_id_fkey",
+        "n|con|public.tournament.tournament_host_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament.host_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "user_badge"],
+      "writes": [
+        "s|fk|public.user_badge.user_badge_user_id_user_id_fkey",
+        "n|fk|public.user_badge.user_badge_user_id_user_id_fkey",
+        "e|fk|public.user_badge.user_badge_user_id_user_id_fkey",
+        "n|con|public.user_badge.user_badge_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_badge",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.user_badge.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "user_badge"],
+      "writes": [
+        "s|fk|public.user_badge.user_badge_badge_id_badge_id_fkey",
+        "n|fk|public.user_badge.user_badge_badge_id_badge_id_fkey",
+        "e|fk|public.user_badge.user_badge_badge_id_badge_id_fkey",
+        "n|con|public.user_badge.user_badge_badge_id_badge_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_badge",
+        "n|sch|public",
+        "n|tbl|public.badge",
+        "n|sch|public",
+        "n|col|public.user_badge.badge_id",
+        "n|col|public.badge.id",
+        "e|uniqueness|public.badge.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "user_rank"],
+      "writes": [
+        "s|fk|public.user_rank.user_rank_user_id_user_id_fkey",
+        "n|fk|public.user_rank.user_rank_user_id_user_id_fkey",
+        "e|fk|public.user_rank.user_rank_user_id_user_id_fkey",
+        "n|con|public.user_rank.user_rank_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_rank",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.user_rank.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "user"],
+      "writes": [
+        "s|fk|public.user.user_country_code_country_code_fkey",
+        "n|fk|public.user.user_country_code_country_code_fkey",
+        "e|fk|public.user.user_country_code_country_code_fkey",
+        "n|con|public.user.user_country_code_country_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|tbl|public.country",
+        "n|sch|public",
+        "n|col|public.user.country_code",
+        "n|col|public.country.code",
+        "e|uniqueness|public.country.code"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "account",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "badge",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "beatmaps",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "country",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "discord_user",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "osu_beatmap_file",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "session",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_access",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_date",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_mappool",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_mappool_entry",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_participant",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_round",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_staff_application",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_team",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "tournament",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_badge",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_rank",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "verification",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "staff_roles",
+      "values": [
+        "admin",
+        "playtester",
+        "replayer",
+        "referee",
+        "commentator",
+        "mappooler",
+        "streamer",
+        "gfx"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_date_type",
+      "values": ["stage", "screening", "showmatch", "holiday", "other"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_stage_type",
+      "values": ["qualifiers", "groups", "bracket"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "tournament_type",
+      "values": ["teams", "solo"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "win_condition",
+      "values": ["scoreV1", "accuracy", "combo", "scoreV2", "misscount"],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "account_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "provider_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "access_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "refresh_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "id_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "access_token_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "refresh_token_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "scope",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "password",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "badge_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "img_file_name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "tournament_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "is_bws_eligible",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "beatmaps_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "beatmap_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "beatmapset_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "artist",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "artist_unicode",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "title_unicode",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "difficulty",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "cover_url",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "cs",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "ar",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "od",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "hp",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "max_combo",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "bpm",
+      "type": "real",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "hit_length",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "checksum",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "country",
+      "name": "code",
+      "type": "char(2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "country",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "discord_user_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "discord_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "username",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "osu_beatmap_file",
+      "name": "beatmap_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "osu_beatmap_file",
+      "name": "file_contents",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "session_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "ip_address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "user_agent",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "tournament_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "roles",
+      "type": "staff_roles",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_date_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "tournament_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "label",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "type",
+      "type": "tournament_date_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "start_date",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "end_date",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_mappool_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "round_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "mappool_slots",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "finalized_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "released_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_mappool_entry_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "tournament_mappool_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "beatmap_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "submitted_by_user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "slot",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "mod_bits",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "is_fm",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "stat_overrides",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "note",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "pooling_note",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "win_condition",
+      "type": "win_condition",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'scoreV2'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_participant_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "osu_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "username",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "country_code",
+      "type": "char(2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_team_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "osu_rank",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "eligible_badges_amount",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_round_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "tournament_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "config",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_staff_application_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "tournament_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "roles",
+      "type": "staff_roles",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "notes",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_team_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "tournament_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "avatar",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "captain_user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "tournament_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "name",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "slug",
+      "type": "varchar(32)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "acronym",
+      "type": "varchar(8)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "type",
+      "type": "tournament_type",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "rules",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "logo",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "banner",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "min_team_size",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "max_team_size",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "is_open_rank",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "lower_rank_limit",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "upper_rank_limit",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "bws_settings",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "'{\"x\":0.9937,\"y\":2,\"z\":1,\"type\":\"linear\",\"year\":null}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "player_registration_start",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "player_registration_end",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "staff_registration_start",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "staff_registration_end",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "links",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "host_user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "deleted_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "badge_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "awarded_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "osu_rank",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "taiko_rank",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "mania_rank",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "fruits_rank",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "last_updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "user_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "is_admin",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "osu_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "username",
+      "type": "varchar",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "email_verified",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "image",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "country_code",
+      "type": "char(2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "verification_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "identifier",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "value",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_user_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "badge_img_file_name_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "img_file_name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "idx_beatmap_beatmapId",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "beatmap_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "(\"beatmap_id\" is not null)",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "idx_beatmap_checksum",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "checksum",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_user_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "udx_tournament_id_tournament_date_label",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "label",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "idx_tournament_start_date",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "start_date",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "udx_tournament_mappool_entry_beatmap_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_mappool_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "beatmap_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "udx_tournament_mappool_entry_slot_position",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_mappool_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "slot",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "position",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "udx_tournament_participants_tournament_id_osu_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "osu_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "udx_tournament_participants_tournament_id_user_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "udx_tournament_round_qualifier",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "config->>'type' = 'qualifier'",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "idx_tournament_staff_application_user_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "udx_teams_tournament_id_team_name",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "udx_tournament_team_id_tournament_id",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "tournament_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "idx_tournament_deleted_at",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "deleted_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "idx_tournament_name",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "(\"deleted_at\" is null)",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "user_badge_user_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "verification_identifier_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "identifier",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "discord_user_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "osu_beatmap_file",
+      "name": "osu_beatmap_file_beatmap_id_beatmaps_id_fkey",
+      "nameExplicit": false,
+      "columns": ["beatmap_id"],
+      "schemaTo": "public",
+      "tableTo": "beatmaps",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "tournament_access_tournament_id_tournament_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "tournament_access_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "tournament_date_tournament_id_tournament_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "tournament_mappool_round_id_tournament_round_id_fkey",
+      "nameExplicit": false,
+      "columns": ["round_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament_round",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "tournament_mappool_entry_9K9pbtyYe53P_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_mappool_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament_mappool",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "tournament_mappool_entry_beatmap_id_beatmaps_id_fkey",
+      "nameExplicit": false,
+      "columns": ["beatmap_id"],
+      "schemaTo": "public",
+      "tableTo": "beatmaps",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "tournament_mappool_entry_submitted_by_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["submitted_by_user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_participant_tournament_id_tournament_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_participant_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_participant_country_code_country_code_fkey",
+      "nameExplicit": false,
+      "columns": ["country_code"],
+      "schemaTo": "public",
+      "tableTo": "country",
+      "columnsTo": ["code"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_participant_iroYwINADbIJ_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_team_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament_team",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_participant_BADvt4wvSotb_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id", "tournament_team_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament_team",
+      "columnsTo": ["id", "tournament_id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "tournament_round_tournament_id_tournament_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "tournament_staff_application_tournament_id_tournament_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "tournament_staff_application_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "tournament_team_tournament_id_tournament_id_fkey",
+      "nameExplicit": false,
+      "columns": ["tournament_id"],
+      "schemaTo": "public",
+      "tableTo": "tournament",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "tournament_team_captain_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["captain_user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "tournament_host_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["host_user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "user_badge_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "user_badge_badge_id_badge_id_fkey",
+      "nameExplicit": false,
+      "columns": ["badge_id"],
+      "schemaTo": "public",
+      "tableTo": "badge",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "user_rank_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": ["user_id"],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_country_code_country_code_fkey",
+      "nameExplicit": false,
+      "columns": ["country_code"],
+      "schemaTo": "public",
+      "tableTo": "country",
+      "columnsTo": ["code"],
+      "onUpdate": "CASCADE",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_access",
+      "name": "tournament_access_pkey",
+      "columns": ["tournament_id", "user_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_badge",
+      "name": "user_badge_pkey",
+      "columns": ["user_id", "badge_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "badge",
+      "name": "badge_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "beatmaps_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "country",
+      "name": "country_pkey",
+      "columns": ["code"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "discord_user_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "osu_beatmap_file",
+      "name": "osu_beatmap_file_pkey",
+      "columns": ["beatmap_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_date",
+      "name": "tournament_date_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool",
+      "name": "tournament_mappool_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_mappool_entry",
+      "name": "tournament_mappool_entry_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_participant",
+      "name": "tournament_participant_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_round",
+      "name": "tournament_round_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_staff_application",
+      "name": "tournament_staff_application_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament_team",
+      "name": "tournament_team_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "tournament_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_rank",
+      "name": "user_rank_pkey",
+      "columns": ["user_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "verification_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "beatmaps",
+      "name": "beatmaps_beatmap_id_key",
+      "nameExplicit": false,
+      "columns": ["beatmap_id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "discord_user",
+      "name": "discord_user_discord_id_key",
+      "nameExplicit": false,
+      "columns": ["discord_id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_token_key",
+      "nameExplicit": false,
+      "columns": ["token"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "tournament_slug_key",
+      "nameExplicit": false,
+      "columns": ["slug"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_osu_id_key",
+      "nameExplicit": false,
+      "columns": ["osu_id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_email_key",
+      "nameExplicit": false,
+      "columns": ["email"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "check_tournament_rank_gt",
+      "value": "\"upper_rank_limit\" < \"lower_rank_limit\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "tournament",
+      "name": "check_tournament_rank_limits",
+      "value": "(((\"upper_rank_limit\" is null)) or ((\"lower_rank_limit\" is not null)))",
+      "entityType": "checks"
+    }
+  ]
+}
