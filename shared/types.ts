@@ -21,3 +21,12 @@ export type Team = {
   rank: number;
   participants: Participant[];
 };
+
+export type OsuUser = {
+  osuId: number;
+  username: string;
+  countryCode: string;
+  osuRank: number | null;
+};
+
+export type ResolvedOsuUser = OsuUser & { avatarUrl: string };

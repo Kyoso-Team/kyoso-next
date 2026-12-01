@@ -16,6 +16,8 @@ export default defineProtectedTournamentHandler(async (event, { session, tournam
 
   const body = v.parse(schema, await event.req.json());
 
+  const users = await ensureUsers(...body.playerIds);
+
   await db.transaction(async (tx) => {
     const newTeam = await tx
       .insert(tournamentTeams)
@@ -27,8 +29,6 @@ export default defineProtectedTournamentHandler(async (event, { session, tournam
       .returning({
         id: tournamentTeams.id,
       });
-
-    const users = await ensureUsers(body.playerIds);
 
     const participants = users.map<typeof tournamentParticipants.$inferInsert>((user) => {
       return {

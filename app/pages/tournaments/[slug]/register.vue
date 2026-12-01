@@ -8,13 +8,13 @@ import {
   type SubmitHandler,
 } from "@formisch/vue";
 import dayjs from "dayjs";
+import type { ResolvedOsuUser } from "~~/shared/types";
 import { tournamentTeamRegistrationCreateSchema } from "~~/shared/validation/tournament/registration";
 
 import { $fetch } from "#build/fetch";
 import { buildTeamRegistrationConditions } from "~/components/tournament/register/team/conditions";
 import TeamRequirements from "~/components/tournament/register/team/Requirements.vue";
 import TeamSlotRow from "~/components/tournament/register/team/SlotRow.vue";
-import type { ResolvedOsuUser } from "~/components/tournament/register/team/types";
 import { isInvalid } from "~/components/ui/field/utils";
 import { buildUrl } from "~/lib/utils";
 import { useTournamentRegistration } from "~/mutations/registrations";

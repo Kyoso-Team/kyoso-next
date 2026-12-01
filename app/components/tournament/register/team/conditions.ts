@@ -1,6 +1,11 @@
 import type { Tournament } from "~~/shared/validation/tournament";
 
-import type { TeamRegistrationCondition } from "./types";
+export type TeamRegistrationCondition = {
+  label: string;
+  done: boolean;
+  /** Optional conditions are displayed but never block submission. */
+  optional?: boolean;
+};
 
 export type TeamConditionState = {
   isNameSet: boolean;
@@ -18,7 +23,7 @@ export const buildTeamRegistrationConditions = (
   return [
     { label: "Team name set", done: state.isNameSet },
     {
-      label: `At least ${tournament.minTeamSize ?? 0} players resolved`,
+      label: `At least ${tournament.minTeamSize ?? 0} players in team`,
       done: state.resolvedCount >= (tournament.minTeamSize ?? 0),
     },
     { label: "No duplicate players", done: state.isUnique },

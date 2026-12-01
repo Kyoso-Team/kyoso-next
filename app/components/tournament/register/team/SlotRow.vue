@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { refDebounced } from "@vueuse/core";
+import type { ResolvedOsuUser } from "~~/shared/types";
 
+import { $fetch } from "#build/fetch";
 import { buildUrl } from "~/lib/utils";
 import { OSU_USERS_QUERY_KEYS } from "~/queries/users";
-
-import type { OsuUserSummary, ResolvedOsuUser } from "./types";
 
 const { isDuplicate, slotNumber } = defineProps<{
   isDuplicate: boolean;
@@ -25,7 +25,8 @@ const {
 } = useQuery({
   key: () => OSU_USERS_QUERY_KEYS.byOsuId(osuId.value!),
   query: () =>
-    $fetch<OsuUserSummary>(`/api/prototype/osu-user/${osuId.value}`, {
+    $fetch(`/api/users/osu/${osuId.value}`, {
+      method: "POST",
       headers: useRequestHeaders(["cookie"]),
     }),
   staleTime: Infinity,

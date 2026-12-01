@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TeamRegistrationCondition } from "./types";
+import type { TeamRegistrationCondition } from "./conditions";
 
 const { conditions } = defineProps<{
   conditions: TeamRegistrationCondition[];

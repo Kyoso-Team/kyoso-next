@@ -1,4 +1,4 @@
-import { inArray, sql } from "drizzle-orm";
+import { inArray } from "drizzle-orm";
 import { useRuntimeConfig } from "nitro/runtime-config";
 import { Ruleset, type User } from "osu-api-v2-js";
 import { db } from "~~/server/database/client";
@@ -8,7 +8,7 @@ import { isNonTournamentBadge } from "~~/server/utils/badge";
 import { pick } from "~~/server/utils/database";
 import { chunk } from "~~/shared/utils/misc";
 
-export const ensureUsers = async (osuIds: number[]) => {
+export const ensureUsers = async (...osuIds: number[]) => {
   const existingUsers = await db.query.users.findMany({
     where: {
       osuId: {
@@ -31,29 +31,19 @@ export const ensureUsers = async (osuIds: number[]) => {
     apiUsers.push(...fetched);
   }
 
-  const runtimeConfig = useRuntimeConfig();
-
   return await db.transaction(async (tx) => {
-    const countryValues = [
-      ...new Map(apiUsers.map((user) => [user.country.code, user.country])).values(),
-    ];
+    const countryValues = apiUsers.map((user) => user.country);
 
-    await tx
-      .insert(countries)
-      .values(countryValues)
-      .onConflictDoUpdate({
-        target: countries.code,
-        set: {
-          name: sql`excluded.name`,
-        },
-      });
+    await tx.insert(countries).values(countryValues).onConflictDoNothing({
+      target: countries.code,
+    });
 
     const userValues = apiUsers.map((user) => ({
       osuId: user.id,
       username: user.username,
       countryCode: user.country.code,
       email: `${user.id}@kyoso.invalid`,
-      isAdmin: Number(runtimeConfig.ownerOsuUserId) === user.id,
+      isAdmin: Number(useRuntimeConfig().ownerOsuUserId) === user.id,
     }));
 
     const newUsers = await tx
