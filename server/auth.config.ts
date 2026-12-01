@@ -14,6 +14,7 @@ import {
   sessions,
   users,
   verifications,
+  countries,
 } from "./database/schema.ts";
 import { osuClient } from "./osu-client.ts";
 
@@ -146,6 +147,16 @@ const options = (ctx: ServerAuthContext) =>
               if (osuUser.is_bot || osuUser.is_deleted || osuUser.is_restricted) {
                 return null;
               }
+
+              await db
+                .insert(countries)
+                .values({
+                  code: osuUser.country.code,
+                  name: osuUser.country.name,
+                })
+                .onConflictDoNothing({
+                  target: countries.code,
+                });
 
               return {
                 id: osuUser.id,
