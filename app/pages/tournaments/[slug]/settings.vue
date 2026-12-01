@@ -22,11 +22,20 @@ const { mutate: updateTournament } = useMutation({
 
 <template>
   <div v-if="tournament" class="relative flex gap-3">
-    <div class="flex w-3/4 flex-col gap-8 pb-4">
-      <TournamentGeneralSettings @submit="updateTournament" :tournament="tournament" />
-      <TournamentDateSettings :dates="tournament.tournamentDates" />
-      <TournamentLinksSettings :links="tournament.links" />
-    </div>
-    <TournamentRequirementsChecklist />
+    <Tabs default-value="general" class="flex w-full flex-col gap-4 pb-4">
+      <TabsList class="w-fit">
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="rules">Rules</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general" class="mt-0 flex flex-col gap-8">
+        <TournamentGeneralSettings @submit="updateTournament" :tournament="tournament" />
+        <TournamentDateSettings :dates="tournament.tournamentDates" />
+        <TournamentLinksSettings :links="tournament.links" />
+      </TabsContent>
+      <TabsContent value="rules" class="mt-0">
+        <TournamentRulesEditor :key="tournament.slug" :slug="tournament.slug" />
+      </TabsContent>
+    </Tabs>
+    <!-- <TournamentRequirementsChecklist /> -->
   </div>
 </template>

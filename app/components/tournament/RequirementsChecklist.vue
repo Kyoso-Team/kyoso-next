@@ -1,5 +1,10 @@
 <script setup lang="ts">
+import { tournamentRulesBySlugQuery } from "~/queries/tournament";
+
 const { tournament } = useTournament();
+const route = useRoute("tournaments-slug");
+
+const { data: rules } = useQuery(() => tournamentRulesBySlugQuery({ slug: route.params.slug }));
 
 const requirementsChecklist = computed(() => {
   return [
@@ -10,7 +15,7 @@ const requirementsChecklist = computed(() => {
     },
     {
       label: "Rules",
-      done: !!tournament.value?.data?.rules?.trim(),
+      done: !!rules.value?.trim(),
     },
     {
       label: "Registration Dates",

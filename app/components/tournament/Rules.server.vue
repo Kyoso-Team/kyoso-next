@@ -7,7 +7,5 @@ const { data: rules } = useQuery(() => tournamentRulesBySlugQuery({ slug: props.
 </script>
 
 <template>
-  <div class="prose dark:prose-invert max-w-none">
-    <Markdown v-if="rules" :value="rules" />
-  </div>
+  <MarkdownProse v-if="rules" :value="rules" />
 </template>
