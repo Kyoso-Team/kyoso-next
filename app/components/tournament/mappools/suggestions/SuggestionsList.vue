@@ -126,10 +126,10 @@ watchEffect(() => {
             Add suggestion
           </Button>
           <div class="flex flex-col gap-0.5" v-else>
-            <div class="flex w-75 gap-5 px-1 py-2">
+            <div class="flex gap-5 px-1 py-2">
               <Input
                 v-model.number="suggestedBeatmapId"
-                class="w-40 focus-visible:ring-0"
+                class="w-60 focus-visible:ring-0"
                 placeholder="Beatmap ID"
                 @keydown.enter="submitSuggestion"
               ></Input>

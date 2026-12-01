@@ -74,7 +74,7 @@ const handleConfigureMappool = async (values: { mappoolSlots: MappoolSlot[] }) =
             {{ round.name }}
           </TabsTrigger>
         </TabsList>
-        <Button :disabled="mappoolData?.finalizedAt !== null" size="sm" @click="configOpen = true">
+        <Button :disabled="!!mappoolData?.finalizedAt" size="sm" @click="configOpen = true">
           <Icon name="fa7-solid:gear" />
           {{ mappoolData ? "Mappool configuration" : "Configure mappool" }}
         </Button>
