@@ -100,7 +100,7 @@ const agreedToRules = ref(false);
         class="text-muted-foreground text-center text-xs"
       >
         Registration opens
-        <NuxtTime :datetime="playerRegs.date" relative />
+        <NuxtTime locale="en-US" :datetime="playerRegs.date" relative />
       </span>
       <Button
         v-if="tournament.type === 'solo'"
