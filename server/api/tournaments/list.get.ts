@@ -1,3 +1,4 @@
+import { desc } from "drizzle-orm";
 import { db } from "~~/server/database/client";
 import { tournaments } from "~~/server/database/schema";
 import { pick } from "~~/server/utils/database";
@@ -14,7 +15,8 @@ export default defineProtectedEventHandler(async () => {
         logo: true,
       }),
     })
-    .from(tournaments);
+    .from(tournaments)
+    .orderBy(desc(tournaments.id));
 
   return res.map((t) => ({
     ...t,
