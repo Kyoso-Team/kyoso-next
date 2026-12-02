@@ -11,29 +11,22 @@ import dayjs from "dayjs";
 import type { ResolvedOsuUser } from "~~/shared/types";
 import { tournamentTeamRegistrationCreateSchema } from "~~/shared/validation/tournament/registration";
 
-import { $fetch } from "#build/fetch";
 import { buildTeamRegistrationConditions } from "~/components/tournament/register/team/conditions";
 import TeamRequirements from "~/components/tournament/register/team/Requirements.vue";
 import TeamSlotRow from "~/components/tournament/register/team/SlotRow.vue";
 import { isInvalid } from "~/components/ui/field/utils";
 import { buildUrl } from "~/lib/utils";
 import { useTournamentRegistration } from "~/mutations/registrations";
-import { REGISTRATIONS_QUERY_KEYS } from "~/queries/registrations";
+import { registrationBySlugQuery } from "~/queries/registrations";
 
 const slug = useRoute("tournaments-slug-register").params.slug;
 
 const { tournament } = useTournament();
 const { user } = useUserSession();
 
-const { state: registerData, refresh: registerRefresh } = useQuery({
-  key: REGISTRATIONS_QUERY_KEYS.bySlug(slug),
-  query: () =>
-    $fetch(`/api/tournaments/${slug}/registration`, {
-      method: "GET",
-      headers: useRequestHeaders(["cookie"]),
-    }),
-  placeholderData: (prev) => prev,
-});
+const { state: registerData, refresh: registerRefresh } = useQuery(() =>
+  registrationBySlugQuery({ slug }),
+);
 await registerRefresh();
 
 watchEffect(() => {

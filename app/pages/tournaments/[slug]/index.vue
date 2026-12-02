@@ -2,8 +2,7 @@
 import dayjs from "dayjs";
 import { useRoute } from "vue-router";
 
-import { $fetch } from "#build/fetch";
-import { REGISTRATIONS_QUERY_KEYS } from "~/queries/registrations";
+import { registrationBySlugQuery } from "~/queries/registrations";
 
 const slug = useRoute("tournaments-slug").params.slug;
 
@@ -14,15 +13,7 @@ const {
   state: registerData,
   isLoading,
   refresh: registerRefresh,
-} = useQuery({
-  key: REGISTRATIONS_QUERY_KEYS.bySlug(slug),
-  query: () =>
-    $fetch(`/api/tournaments/${slug}/registration`, {
-      method: "GET",
-      headers: useRequestHeaders(["cookie"]),
-    }),
-  placeholderData: (prev) => prev,
-});
+} = useQuery(() => registrationBySlugQuery({ slug }));
 await registerRefresh();
 
 const bannerImage = computed(
