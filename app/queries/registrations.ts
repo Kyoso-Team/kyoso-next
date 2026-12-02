@@ -12,6 +12,5 @@ export const registrationBySlugQuery = defineQueryOptions((data: { slug: string 
       method: "GET",
       headers: useRequestHeaders(["cookie"]),
     }),
-  delay: 200,
   placeholderData: (prev) => prev,
 }));

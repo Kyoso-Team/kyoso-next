@@ -11,7 +11,7 @@ await refresh();
 
 const {
   state: registerData,
-  isLoading,
+  isPending,
   refresh: registerRefresh,
 } = useQuery(() => registrationBySlugQuery({ slug }));
 await registerRefresh();
@@ -92,7 +92,7 @@ const getStageStatusStyles = (startDate: string, endDate: string) => {
           </div>
           <template v-else>
             <div class="flex flex-col gap-2">
-              <div v-if="isLoading" class="mx-auto flex justify-center">
+              <div v-if="isPending" class="mx-auto flex justify-center">
                 <Spinner />
               </div>
               <template v-if="registerData.status === 'success'">
