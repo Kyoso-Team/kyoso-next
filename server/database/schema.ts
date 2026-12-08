@@ -479,6 +479,10 @@ export const staffInvites = snakeCase.table(
   "tournament_staff_invites",
   (t) => ({
     id: t.integer().primaryKey().generatedAlwaysAsIdentity(),
+    tournamentId: t
+      .integer()
+      .notNull()
+      .references(() => tournaments.id),
     roles: StaffRoles().array().notNull(),
     status: InviteStatus().default("pending").notNull(),
     sentByUserId: t
