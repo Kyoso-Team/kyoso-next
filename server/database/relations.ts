@@ -105,4 +105,10 @@ export const relations = defineRelations(schema, (r) => ({
       optional: false,
     }),
   },
+  tournamentAccess: {
+    staff: r.many.users({
+      from: r.tournamentAccess.userId,
+      to: r.users.id,
+    }),
+  },
 }));

@@ -35,6 +35,9 @@ export default defineNuxtConfig({
     "/tournaments/:slug/**": {
       appLayout: "tournament",
     },
+    "/tournaments/:slug/staff/**": {
+      appLayout: "staff",
+    },
   },
   modules: [
     "@nuxt/fonts",
@@ -101,7 +104,7 @@ export default defineNuxtConfig({
       endpointUrl: process.env.S3_ENDPOINT_URL,
       assetUrl: process.env.S3_ASSET_URL,
       region: process.env.S3_REGION,
-      bucket: "",
+      bucket: "assets",
     },
   },
   shadcn: {
