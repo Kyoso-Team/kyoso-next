@@ -8,7 +8,11 @@ import { staffApplicationQuery } from "~/queries/staff-applications";
 
 const route = useRoute("tournaments-slug");
 
-const { data, refetch } = useQuery(staffApplicationQuery({ slug: route.params.slug }));
+const { data, error, isPending, refetch, refresh } = useQuery(
+  staffApplicationQuery({ slug: route.params.slug }),
+);
+
+await refresh();
 
 const applications = computed(() => data.value ?? []);
 
@@ -41,7 +45,36 @@ const rejectStaffApplication = useMutation({
 
 <template>
   <div class="flex h-full min-h-0 flex-col">
-    <div v-if="applications.length" class="flex min-h-0 flex-1 overflow-hidden rounded-md border">
+    <div
+      v-if="isPending"
+      aria-busy="true"
+      class="flex min-h-0 flex-1 overflow-hidden rounded-md border"
+    >
+      <div class="bg-sidebar flex w-64 shrink-0 flex-col gap-3 border-r p-3">
+        <div v-for="i in 4" :key="i" class="flex items-center gap-3">
+          <Skeleton class="size-9 shrink-0 rounded-md" />
+          <div class="flex flex-1 flex-col gap-1.5">
+            <Skeleton class="h-3.5 w-28" />
+            <Skeleton class="h-3 w-20" />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-1 flex-col gap-4 p-4">
+        <div class="flex items-center gap-4">
+          <Skeleton class="size-14 shrink-0 rounded-md" />
+          <div class="flex flex-col gap-2">
+            <Skeleton class="h-4 w-36" />
+            <Skeleton class="h-3 w-24" />
+          </div>
+        </div>
+        <Skeleton class="h-24 w-full" />
+      </div>
+    </div>
+
+    <div
+      v-else-if="applications.length"
+      class="flex min-h-0 flex-1 overflow-hidden rounded-md border"
+    >
       <div class="bg-sidebar w-64 shrink-0 overflow-y-auto border-r">
         <button
           v-for="(applicant, i) in applications"
@@ -53,12 +86,17 @@ const rejectStaffApplication = useMutation({
           <Avatar class="size-9 shrink-0 rounded-md">
             <AvatarImage :src="buildUrl.userAvatar(applicant.user.osuId)" />
           </Avatar>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-medium">{{ applicant.user.username }}</p>
             <p class="text-muted-foreground truncate text-xs capitalize">
-              {{ applicant.roles.map((r) => r).join(", ") }}
+              {{ applicant.roles.join(", ") }}
             </p>
           </div>
+          <Icon
+            name="fa7-solid:chevron-right"
+            class="size-3.5 shrink-0"
+            :class="i === selected ? 'text-primary' : 'text-muted-foreground'"
+          />
         </button>
       </div>
 
@@ -90,23 +128,15 @@ const rejectStaffApplication = useMutation({
           </div>
 
           <div class="border-b p-4">
-            <p class="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">
-              Applied roles
+            <h3 class="mb-2 text-sm font-medium">Applied roles</h3>
+            <p v-if="current.roles.length" class="text-sm capitalize">
+              {{ current.roles.join(", ") }}
             </p>
-            <div class="flex flex-wrap gap-1.5">
-              <template v-if="current.roles.length">
-                <Badge v-for="role in current.roles" :key="role" class="capitalize">
-                  {{ role }}
-                </Badge>
-              </template>
-              <span v-else class="text-muted-foreground text-sm">—</span>
-            </div>
+            <p v-else class="text-muted-foreground text-sm">—</p>
           </div>
 
           <div class="overflow-y-auto p-4">
-            <p class="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">
-              Past experience
-            </p>
+            <h3 class="mb-2 text-sm font-medium">Past experience</h3>
             <p
               v-if="current.notes"
               class="text-sm leading-relaxed wrap-break-word whitespace-pre-wrap"
@@ -117,30 +147,36 @@ const rejectStaffApplication = useMutation({
           </div>
         </div>
 
-        <div class="bg-sidebar/50 flex items-center justify-between gap-3 border-t p-4">
-          <p class="text-muted-foreground text-xs">Decide on this application:</p>
-          <div class="flex items-center gap-2">
-            <Button variant="destructive" @click="rejectStaffApplication.mutate(current.id)">
-              <Icon name="fa7-solid:x" />
-              Reject
+        <div class="bg-sidebar/50 flex items-center justify-end gap-2 p-4">
+          <Button variant="outline" @click="rejectStaffApplication.mutate(current.id)">
+            <Icon name="fa7-solid:x" />
+            Reject
+          </Button>
+          <AcceptRolesPopover
+            v-if="current"
+            :applicant="{ username: current.user.username, roles: current.roles as StaffRole[] }"
+            @confirm="acceptStaffApplication.mutate"
+          >
+            <Button>
+              <Icon name="fa7-solid:check" />
+              Accept
             </Button>
-            <AcceptRolesPopover
-              v-if="current"
-              :applicant="{ username: current.user.username, roles: current.roles as StaffRole[] }"
-              @confirm="acceptStaffApplication.mutate"
-            >
-              <Button>
-                <Icon name="fa7-solid:check" />
-                Accept
-              </Button>
-            </AcceptRolesPopover>
-          </div>
+          </AcceptRolesPopover>
         </div>
       </div>
     </div>
 
-    <div v-else class="flex min-h-0 flex-1 items-center justify-center rounded-md border">
-      <p class="text-muted-foreground text-sm">No staff applications yet.</p>
-    </div>
+    <Empty v-else-if="error" class="rounded-md border">
+      <EmptyHeader>
+        <EmptyDescription>Couldn't load applications.</EmptyDescription>
+      </EmptyHeader>
+      <Button variant="outline" size="sm" @click="refetch()">Try again</Button>
+    </Empty>
+
+    <Empty v-else class="rounded-md border">
+      <EmptyHeader>
+        <EmptyDescription>No staff applications yet.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   </div>
 </template>

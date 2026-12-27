@@ -1,4 +1,4 @@
-import { eq, type InferEnum } from "drizzle-orm";
+import { desc, eq, type InferEnum } from "drizzle-orm";
 import { db } from "~~/server/database/client";
 import type { StaffRoles } from "~~/server/database/schema";
 import { tournamentAccess, users } from "~~/server/database/schema";
@@ -30,9 +30,11 @@ export default defineTournamentAccessHandler(async (_event, { tournament }) => {
         countryCode: true,
       }),
       roles: sq.roles,
+      createdAt: sq.createdAt,
     })
     .from(users)
-    .innerJoin(sq, eq(users.id, sq.userId));
+    .innerJoin(sq, eq(users.id, sq.userId))
+    .orderBy(desc(sq.createdAt));
 
   const host = await db
     .select(

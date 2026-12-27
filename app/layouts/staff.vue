@@ -5,9 +5,19 @@ const route = useRoute<
   | "tournaments-slug-staff-invites"
 >();
 
-const activeTab = computed(() =>
-  route.name === "tournaments-slug-staff-applications" ? "applications" : "staff",
-);
+const activeTab = computed(() => {
+  switch (route.name) {
+    case "tournaments-slug-staff": {
+      return "staff";
+    }
+    case "tournaments-slug-staff-applications": {
+      return "applications";
+    }
+    case "tournaments-slug-staff-invites": {
+      return "invites";
+    }
+  }
+});
 </script>
 
 <template>
@@ -16,7 +26,7 @@ const activeTab = computed(() =>
       <StickyPageHeader>
         <TabsList>
           <NuxtLink :to="{ name: 'tournaments-slug-staff', params: { slug: route.params.slug } }">
-            <TabsTrigger value="staff"> Staff List </TabsTrigger>
+            <TabsTrigger value="staff">Staff</TabsTrigger>
           </NuxtLink>
           <NuxtLink
             :to="{
@@ -24,7 +34,15 @@ const activeTab = computed(() =>
               params: { slug: route.params.slug },
             }"
           >
-            <TabsTrigger value="applications"> Applications </TabsTrigger>
+            <TabsTrigger value="applications">Applications</TabsTrigger>
+          </NuxtLink>
+          <NuxtLink
+            :to="{
+              name: 'tournaments-slug-staff-invites',
+              params: { slug: route.params.slug },
+            }"
+          >
+            <TabsTrigger value="invites">Invites</TabsTrigger>
           </NuxtLink>
         </TabsList>
       </StickyPageHeader>

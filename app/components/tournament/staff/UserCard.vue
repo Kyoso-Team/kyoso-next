@@ -12,27 +12,23 @@ defineProps<{
 </script>
 
 <template>
-  <div class="bg-sidebar flex w-[calc(70%-0.5rem)] shrink-0 gap-4 rounded-md p-2 sm:w-80">
-    <div class="flex items-center">
-      <Avatar class="size-20 rounded-md">
-        <AvatarImage :src="buildUrl.userAvatar(user.osuId)" />
-      </Avatar>
-    </div>
-    <div class="flex flex-col gap-2">
-      <div class="flex gap-2">
+  <div class="bg-sidebar flex w-full shrink-0 gap-4 rounded-md p-2 sm:w-80">
+    <Avatar class="size-20 shrink-0 rounded-md">
+      <AvatarImage :src="buildUrl.userAvatar(user.osuId)" />
+    </Avatar>
+    <div class="flex min-w-0 flex-col justify-center gap-2">
+      <div class="flex items-center gap-2">
         <span
           :style="{
             'background-image': `url(${buildUrl.countryFlag(user.countryCode)})`,
           }"
-          class="size-6 shrink-0"
+          class="h-4 w-6 shrink-0 rounded-sm bg-cover bg-center"
         />
-        <span>{{ user.username }}</span>
+        <span class="truncate font-medium">{{ user.username }}</span>
       </div>
-      <div class="flex flex-wrap gap-1">
-        <div class="bg-card rounded-md p-1 px-2 text-xs capitalize" v-for="role in user.roles">
-          {{ role }}
-        </div>
-      </div>
+      <p v-if="user.roles.length" class="text-muted-foreground text-sm capitalize">
+        {{ user.roles.join(", ") }}
+      </p>
     </div>
   </div>
 </template>

@@ -111,4 +111,21 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.users.id,
     }),
   },
+  staffInvites: {
+    user: r.one.users({
+      from: r.staffInvites.sentToUserId,
+      to: r.users.id,
+      optional: false,
+    }),
+    sentByUser: r.one.users({
+      from: r.staffInvites.sentByUserId,
+      to: r.users.id,
+      optional: false,
+    }),
+    tournament: r.one.tournaments({
+      from: r.staffInvites.tournamentId,
+      to: r.tournaments.id,
+      optional: false,
+    }),
+  },
 }));

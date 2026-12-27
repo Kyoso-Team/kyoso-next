@@ -23,10 +23,12 @@ const { mutate: updateTournament } = useMutation({
 <template>
   <div v-if="tournament" class="relative flex gap-3">
     <Tabs default-value="general" class="flex w-full flex-col gap-4 pb-4">
-      <TabsList class="w-fit">
-        <TabsTrigger value="general">General</TabsTrigger>
-        <TabsTrigger value="rules">Rules</TabsTrigger>
-      </TabsList>
+      <StickyPageHeader>
+        <TabsList class="w-fit">
+          <TabsTrigger value="general">General</TabsTrigger>
+          <TabsTrigger value="rules">Rules</TabsTrigger>
+        </TabsList>
+      </StickyPageHeader>
       <TabsContent value="general" class="mt-0 flex flex-col gap-8">
         <TournamentGeneralSettings @submit="updateTournament" :tournament="tournament" />
         <TournamentDateSettings :dates="tournament.tournamentDates" />
