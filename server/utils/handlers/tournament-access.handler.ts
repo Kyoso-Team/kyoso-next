@@ -22,6 +22,7 @@ export const validateTournamentAccess = async (session: SessionPayload, slug: st
           id: true,
           slug: true,
           name: true,
+          hostUserId: true,
         }),
       },
       hasAccess: sql<boolean>`exists(select 1

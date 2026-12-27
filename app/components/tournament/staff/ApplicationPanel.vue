@@ -78,7 +78,6 @@ const handleSubmit: SubmitHandler<typeof staffRegistrationCreateSchema> = (value
         <FormField :of="form" :path="['roles']" v-slot="field">
           <Field :data-invalid="isInvalid(field)">
             <FieldLabel>Roles you want to take</FieldLabel>
-            <FieldDescription> Select preferred staff roles you'd like to take</FieldDescription>
             <div class="flex flex-col gap-2">
               <template v-for="role in STAFF_ROLES">
                 <div class="flex items-center gap-2">
@@ -92,8 +91,7 @@ const handleSubmit: SubmitHandler<typeof staffRegistrationCreateSchema> = (value
         </FormField>
         <FormField :of="form" :path="['notes']" v-slot="field">
           <Field :data-invalid="isInvalid(field)">
-            <FieldLabel>Notes</FieldLabel>
-            <FieldDescription>Describe your past staffing experience</FieldDescription>
+            <FieldLabel>Past experience</FieldLabel>
             <Textarea
               class="max-h-110 min-h-20 resize-none overflow-y-auto"
               v-model="field.input"
@@ -105,7 +103,7 @@ const handleSubmit: SubmitHandler<typeof staffRegistrationCreateSchema> = (value
           </Field>
         </FormField>
         <DialogFooter>
-          <Button type="submit">Submit</Button>
+          <Button type="submit">Submit application</Button>
         </DialogFooter>
       </Form>
     </DialogContent>

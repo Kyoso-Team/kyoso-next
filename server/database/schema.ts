@@ -1,4 +1,4 @@
-import { isNotNull, isNull, lt, or, sql } from "drizzle-orm";
+import { eq, isNotNull, isNull, lt, not, or, sql } from "drizzle-orm";
 import type { PgTimestampConfig } from "drizzle-orm/pg-core";
 import {
   check,
@@ -63,6 +63,8 @@ export const WinConditionEnum = pgEnum("win_condition", [
   "scoreV2",
   "misscount",
 ]);
+
+export const InviteStatus = pgEnum("invite_status", ["pending", "accepted", "declined", "revoked"]);
 
 export const users = snakeCase.table("user", (t) => ({
   id: t.integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -472,6 +474,33 @@ export const tournamentMappoolEntry = snakeCase.table(
     ),
   ],
 );
+
+export const staffInvites = snakeCase.table(
+  "tournament_staff_invites",
+  (t) => ({
+    id: t.integer().primaryKey().generatedAlwaysAsIdentity(),
+    tournamentId: t
+      .integer()
+      .notNull()
+      .references(() => tournaments.id),
+    roles: StaffRoles().array().notNull(),
+    status: InviteStatus().default("pending").notNull(),
+    sentByUserId: t
+      .integer()
+      .references(() => users.id)
+      .notNull(),
+    sentToUserId: t
+      .integer()
+      .references(() => users.id)
+      .notNull(),
+    ...timestampColumns(),
+  }),
+  (t) => [
+    index().on(t.sentToUserId),
+    check("invite_sent_by_not_equals_sent_to", not(eq(t.sentByUserId, t.sentToUserId))),
+  ],
+);
+
 export type MappoolEntry = typeof tournamentMappoolEntry.$inferSelect;
 
 export type UserSelect = typeof users.$inferSelect;

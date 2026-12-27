@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ArrayElement } from "~/types/util";
 
+// TODO: yeah that's ugly and has to go at some point
 type A = ArrayElement<ReturnType<typeof useTournamentsList>["tournaments"]["value"]>;
 
 const { tournament } = defineProps<{

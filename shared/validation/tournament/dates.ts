@@ -8,6 +8,9 @@ const dateTimeSchema = () => v.pipe(v.string(), v.isoTimestamp("Invalid date and
 const calendarDateSchema = (message: string) =>
   v.pipe(v.string(message), v.nonEmpty(message), v.isoDate("Invalid date"));
 
+const isoDate = v.pipe(v.string(), v.isoDate());
+const isoTimestamp = v.pipe(v.string(), v.isoTimestamp());
+
 const dateSchema = v.object({
   start: v.nullish(dateTimeSchema()),
   end: v.nullish(dateTimeSchema()),
@@ -31,7 +34,10 @@ export const tournamentDateCreateSchema = v.pipe(
   tournamentDateFields,
   v.partialCheck(
     [["start"], ["end"]],
-    (input) => Temporal.PlainDate.compare(parseUTCDate(input.start), parseUTCDate(input.end)) <= 0,
+    (input) => {
+      if (!v.is(isoDate, input.start) || !v.is(isoDate, input.end)) return true;
+      return Temporal.PlainDate.compare(parseUTCDate(input.start), parseUTCDate(input.end)) <= 0;
+    },
     "Start date must be before end date.",
   ),
 );
@@ -51,8 +57,8 @@ export const tournamentDatesSchema = v.object({
 });
 export type TournamentDates = v.InferOutput<typeof tournamentDatesSchema>;
 
-const isValidDateRange = (start: string | null | undefined, end: string | null | undefined) => {
-  if (start == null || end == null) return true;
+const isValidDateRange = (start: unknown, end: unknown) => {
+  if (!v.is(isoTimestamp, start) || !v.is(isoTimestamp, end)) return true;
   return Temporal.ZonedDateTime.compare(parseUTCDateTime(start), parseUTCDateTime(end)) <= 0;
 };
 

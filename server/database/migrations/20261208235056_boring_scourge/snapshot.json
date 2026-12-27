@@ -1,0 +1,406 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "aed731f2-1a0e-43e2-a72a-634e6a68caae",
+  "prevIds": [
+    "08d6b4ee-91f4-48fb-9b35-5db79562049c"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "invite_status"
+      ],
+      "writes": [
+        "s|enum|public.invite_status",
+        "n|enum|public.invite_status",
+        "e|enum|public.invite_status",
+        "n|type|public.invite_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tournament_staff_invites"
+      ],
+      "writes": [
+        "s|tbl|public.tournament_staff_invites",
+        "n|tbl|public.tournament_staff_invites",
+        "e|tbl|public.tournament_staff_invites",
+        "n|rel|public.tournament_staff_invites",
+        "n|type|public.tournament_staff_invites",
+        "n|rel|public.tournament_staff_invites_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.staff_roles",
+        "n|enum|public.invite_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tournament_staff_invites",
+        "tournament_staff_invites_sent_to_user_id_index"
+      ],
+      "writes": [
+        "s|idx|public.tournament_staff_invites_sent_to_user_id_index",
+        "n|idx|public.tournament_staff_invites_sent_to_user_id_index",
+        "e|idx|public.tournament_staff_invites_sent_to_user_id_index",
+        "n|rel|public.tournament_staff_invites_sent_to_user_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_invites",
+        "n|sch|public",
+        "n|col|public.tournament_staff_invites.sent_to_user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tournament_staff_invites"
+      ],
+      "writes": [
+        "s|fk|public.tournament_staff_invites.tournament_staff_invites_tournament_id_tournament_id_fkey",
+        "n|fk|public.tournament_staff_invites.tournament_staff_invites_tournament_id_tournament_id_fkey",
+        "e|fk|public.tournament_staff_invites.tournament_staff_invites_tournament_id_tournament_id_fkey",
+        "n|con|public.tournament_staff_invites.tournament_staff_invites_tournament_id_tournament_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_invites",
+        "n|sch|public",
+        "n|tbl|public.tournament",
+        "n|sch|public",
+        "n|col|public.tournament_staff_invites.tournament_id",
+        "n|col|public.tournament.id",
+        "e|uniqueness|public.tournament.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tournament_staff_invites"
+      ],
+      "writes": [
+        "s|fk|public.tournament_staff_invites.tournament_staff_invites_sent_by_user_id_user_id_fkey",
+        "n|fk|public.tournament_staff_invites.tournament_staff_invites_sent_by_user_id_user_id_fkey",
+        "e|fk|public.tournament_staff_invites.tournament_staff_invites_sent_by_user_id_user_id_fkey",
+        "n|con|public.tournament_staff_invites.tournament_staff_invites_sent_by_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_invites",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_staff_invites.sent_by_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tournament_staff_invites"
+      ],
+      "writes": [
+        "s|fk|public.tournament_staff_invites.tournament_staff_invites_sent_to_user_id_user_id_fkey",
+        "n|fk|public.tournament_staff_invites.tournament_staff_invites_sent_to_user_id_user_id_fkey",
+        "e|fk|public.tournament_staff_invites.tournament_staff_invites_sent_to_user_id_user_id_fkey",
+        "n|con|public.tournament_staff_invites.tournament_staff_invites_sent_to_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_staff_invites",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.tournament_staff_invites.sent_to_user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tournament_staff_invites",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "invite_status",
+        "values": [
+          "pending",
+          "accepted",
+          "declined",
+          "revoked"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "tournament_staff_invites_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "tournament_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "roles",
+        "type": "staff_roles",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "status",
+        "type": "invite_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "sent_by_user_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "sent_to_user_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "tournament_staff_invites_sent_to_user_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "sent_to_user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "tournament_staff_invites_tournament_id_tournament_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tournament_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tournament",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "tournament_staff_invites_sent_by_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "sent_by_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "tournament_staff_invites_sent_to_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "sent_to_user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "tournament_staff_invites_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tournament_staff_invites",
+        "name": "invite_sent_by_not_equals_sent_to",
+        "value": "not (\"sent_by_user_id\" = \"sent_to_user_id\")",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

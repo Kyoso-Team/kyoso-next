@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { kebabCase } from "scule";
-
 import ProfileMenu from "~/components/ProfileMenu.vue";
 import { SidebarGroup } from "~/components/ui/sidebar";
 import { buildUrl } from "~/lib/utils";
@@ -12,12 +10,11 @@ const { user } = useUserSession();
 const { data, error: tournamentError } = useTournament();
 
 useSeoMeta({
-  ogTitle: data.value?.name,
-  ogImage: data.value?.banner,
+  ogTitle: computed(() => data.value?.name ?? "Kyoso"),
+  ogImage: computed(() => data.value?.banner ?? "/main-banner.png"),
 });
 
 if (tournamentError.value) {
-  console.error(tournamentError.value);
   throw createError({
     message: tournamentError.value.message,
   });
@@ -54,8 +51,6 @@ const items = [
     label: "Suggestions",
   },
 ];
-
-const isSettingsPage = computed(() => route.path.includes("/settings"));
 </script>
 
 <template>
@@ -97,7 +92,7 @@ const isSettingsPage = computed(() => route.path.includes("/settings"));
                     as-child
                     class="transition-colors"
                     :tooltip="item.label"
-                    :is-active="route.path.endsWith(kebabCase(item.label).replace(' ', ''))"
+                    :is-active="route.path === item.href || route.path.startsWith(`${item.href}/`)"
                   >
                     <NuxtLink :to="item.href">
                       <Icon :name="item.icon ?? 'fa7-solid:question'" size="18" class="shrink-0" />
@@ -137,11 +132,9 @@ const isSettingsPage = computed(() => route.path.includes("/settings"));
         <!-- <TournamentSettingsSidebar v-if="isSettingsPage" /> -->
       </Popover>
       <SidebarInset class="h-svh p-2">
-        <Card
-          :class="cn('flex h-full overflow-auto', $route.name === 'tournaments-slug' && 'py-0')"
-        >
+        <Card class="flex h-full overflow-auto py-0">
           <CardContent
-            :class="cn('flex size-full flex-col', $route.name === 'tournaments-slug' && 'p-0')"
+            :class="cn('flex size-full flex-col py-6', $route.name === 'tournaments-slug' && 'p-0')"
           >
             <slot />
           </CardContent>
