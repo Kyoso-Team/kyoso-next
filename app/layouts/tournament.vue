@@ -106,7 +106,12 @@ const items = [
           <SidebarFooter>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="sm" as-child tooltip="Back to dashboard">
+                <SidebarMenuButton
+                  class="transition-colors"
+                  size="sm"
+                  as-child
+                  tooltip="Back to dashboard"
+                >
                   <NuxtLink to="/dashboard">
                     <Icon name="lucide:arrow-left" size="18" class="shrink-0" />
                     <span>To dashboard</span>
