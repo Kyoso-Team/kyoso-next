@@ -31,7 +31,6 @@ export const useTournamentRegistration = defineMutation(() => {
         headers: useRequestHeaders(["cookie"]),
       }),
     onSuccess: async () => {
-      toast.success("Your team has been registered!");
       await queryCache.invalidateQueries({
         key: REGISTRATIONS_QUERY_KEYS.bySlug(route.params.slug),
       });
