@@ -1,123 +1,158 @@
-import { EmptyFilter } from "drizzle-orm";
+import type { DBQueryConfigWith } from "drizzle-orm";
 import { db } from "~~/server/database/client";
+import type { relations } from "~~/server/database/relations";
 import type { TournamentSelect } from "~~/server/database/schema";
 import { defineTournamentHandler } from "~~/server/utils/handlers/public/tournament.handler";
 import { calculateBws, getEligibleBadges } from "~~/server/utils/osu/bws";
-import type { Participant } from "~~/shared/types";
+import type { Participant, Team } from "~~/shared/types";
 
-const getParticipants = (tournament: TournamentSelect) =>
+type BwsSettings = TournamentSelect["bwsSettings"];
+type ParticipantWith = DBQueryConfigWith<
+  typeof relations,
+  (typeof relations)["tournamentParticipants"]["relations"]
+>;
+
+const participantWith = {
+  participant: {
+    columns: {
+      id: true,
+      username: true,
+      countryCode: true,
+      osuId: true,
+    },
+    with: {
+      discord: {
+        columns: {
+          username: true,
+        },
+      },
+      ranks: {
+        columns: {
+          osuRank: true,
+        },
+      },
+      userAwardedBadges: {
+        columns: {
+          awardedAt: true,
+        },
+        with: {
+          badge: {
+            columns: {
+              id: true,
+              isBwsEligible: true,
+            },
+          },
+        },
+      },
+    },
+  },
+} satisfies ParticipantWith;
+
+const getSoloParticipants = (tournamentId: number) =>
   db.query.tournamentParticipants.findMany({
     where: {
-      tournamentId: tournament.id,
-      tournamentTeamId: tournament.type === "teams" ? { isNotNull: true } : EmptyFilter,
+      tournamentId,
     },
     columns: {
       eligibleBadgesAmount: true,
       osuRank: true,
     },
+    with: participantWith,
+  });
+
+const getTeams = (tournamentId: number) =>
+  db.query.tournamentTeams.findMany({
+    where: {
+      tournamentId,
+    },
+    columns: {
+      id: true,
+      name: true,
+      avatar: true,
+      captainUserId: true,
+    },
     with: {
-      team: {
+      participants: {
         columns: {
-          id: true,
-          name: true,
-          avatar: true,
+          eligibleBadgesAmount: true,
+          osuRank: true,
+          userId: true,
         },
-      },
-      participant: {
-        columns: {
-          id: true,
-          username: true,
-          countryCode: true,
-          osuId: true,
-        },
-        with: {
-          discord: {
-            columns: {
-              username: true,
-            },
-          },
-          ranks: {
-            columns: {
-              osuRank: true,
-            },
-          },
-          userAwardedBadges: {
-            columns: {
-              awardedAt: true,
-            },
-            with: {
-              badge: {
-                columns: {
-                  id: true,
-                  isBwsEligible: true,
-                },
-              },
-            },
-          },
-        },
+        with: participantWith,
       },
     },
   });
 
-type ParticipantRow = Awaited<ReturnType<typeof getParticipants>>[number];
-type TeamRow = NonNullable<ParticipantRow["team"]>;
+type ParticipantRow = Awaited<ReturnType<typeof getSoloParticipants>>[number];
+type TeamRow = Awaited<ReturnType<typeof getTeams>>[number];
 
 const toParticipant = (
-  user: ParticipantRow,
-  bwsSettings: TournamentSelect["bwsSettings"],
+  row: ParticipantRow,
+  bwsSettings: BwsSettings,
+  isCaptain = false,
 ): Participant => {
-  const badges = user.participant.userAwardedBadges.map(({ awardedAt, badge }) => ({
+  const badges = row.participant.userAwardedBadges.map(({ awardedAt, badge }) => ({
     ...badge,
     awardedAt,
   }));
 
   const badgeAmount = bwsSettings
-    ? (user.eligibleBadgesAmount ?? getEligibleBadges(badges, bwsSettings.year).length)
+    ? (row.eligibleBadgesAmount ?? getEligibleBadges(badges, bwsSettings.year).length)
     : 0;
 
-  const baseRank = user.osuRank ?? user.participant.ranks.osuRank!;
+  const baseRank = row.osuRank ?? row.participant.ranks.osuRank!;
   const rank = bwsSettings
     ? calculateBws({ rank: baseRank, badgeAmount, settings: bwsSettings })
     : baseRank;
 
   return {
-    id: user.participant.id,
-    osuId: user.participant.osuId,
-    username: user.participant.username,
-    countryCode: user.participant.countryCode,
-    discord: user.participant.discord?.username ?? null,
+    id: row.participant.id,
+    osuId: row.participant.osuId,
+    username: row.participant.username,
+    countryCode: row.participant.countryCode,
+    discord: row.participant.discord?.username ?? null,
     rank: Math.round(rank),
+    isCaptain,
+  };
+};
+
+const compareTeamParticipants = (a: Participant, b: Participant) =>
+  Number(b.isCaptain) - Number(a.isCaptain) || a.rank - b.rank;
+
+const toTeam = (team: TeamRow, bwsSettings: BwsSettings): Team => {
+  const participants = team.participants
+    .map((row) => toParticipant(row, bwsSettings, row.userId === team.captainUserId))
+    .toSorted(compareTeamParticipants);
+
+  const rank = Math.round(
+    participants.reduce((sum, participant) => sum + participant.rank, 0) / participants.length,
+  );
+
+  return {
+    id: team.id,
+    name: team.name,
+    avatar: team.avatar,
+    participants,
+    rank,
   };
 };
 
 export default defineTournamentHandler(async (_, { tournament }) => {
-  const participants = await getParticipants(tournament);
-
   if (tournament.type !== "teams") {
+    const participants = await getSoloParticipants(tournament.id);
+
     return {
       type: "solo" as const,
-      participants: participants.map((user) => toParticipant(user, tournament.bwsSettings)),
+      participants: participants.map((row) => toParticipant(row, tournament.bwsSettings)),
     };
   }
 
-  const teams = new Map<number, { team: TeamRow; participants: Participant[] }>();
-
-  for (const user of participants) {
-    if (!user.team) continue;
-
-    const entry = teams.get(user.team.id) ?? { team: user.team, participants: [] };
-    entry.participants.push(toParticipant(user, tournament.bwsSettings));
-    teams.set(user.team.id, entry);
-  }
+  const teams = await getTeams(tournament.id);
 
   return {
     type: "teams" as const,
-    data: [...teams.entries()].map(([id, { team, participants: members }]) => ({
-      id,
-      name: team.name,
-      avatar: team.avatar,
-      participants: members,
-      rank: Math.round(members.reduce((sum, p) => sum + p.rank, 0) / members.length),
-    })),
+    data: teams
+      .filter((team) => team.participants.length > 0)
+      .map((team) => toTeam(team, tournament.bwsSettings)),
   };
 });

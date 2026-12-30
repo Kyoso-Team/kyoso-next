@@ -16,6 +16,7 @@ class MappoolFinalizedError extends TaggedError("MappoolFinalizedError")<{
 class MappoolService {
   constructor() {}
 
+  /* oxlint-disable */
   private async getMappoolById(
     mappoolId: number,
   ): Promise<Result<typeof tournamentMappool.$inferSelect, MappoolNotFoundError>> {

@@ -1,4 +1,4 @@
-import { eq, isNotNull, isNull, lt, not, or, sql } from "drizzle-orm";
+import { isNotNull, isNull, lt, or, sql } from "drizzle-orm";
 import type { PgTimestampConfig } from "drizzle-orm/pg-core";
 import {
   check,
@@ -497,7 +497,7 @@ export const staffInvites = snakeCase.table(
   }),
   (t) => [
     index().on(t.sentToUserId),
-    check("invite_sent_by_not_equals_sent_to", not(eq(t.sentByUserId, t.sentToUserId))),
+    check("invite_sent_by_not_equals_sent_to", sql`${t.sentByUserId} != ${t.sentToUserId}`),
   ],
 );
 

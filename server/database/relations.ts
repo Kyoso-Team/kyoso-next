@@ -67,6 +67,10 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.tournamentTeams.id.through(r.tournamentParticipants.tournamentTeamId),
       to: r.users.id.through(r.tournamentParticipants.userId),
     }),
+    participants: r.many.tournamentParticipants({
+      from: r.tournamentTeams.id,
+      to: r.tournamentParticipants.tournamentTeamId,
+    }),
   },
   tournamentParticipants: {
     participant: r.one.users({

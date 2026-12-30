@@ -12,6 +12,7 @@ export type Participant = {
   countryCode: string;
   discord: string | null;
   rank: number;
+  isCaptain: boolean;
 };
 
 export type Team = {
