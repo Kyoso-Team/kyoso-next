@@ -23,13 +23,9 @@ const isPending = computed(() => props.invite.status === "pending");
       <Avatar class="size-12 rounded-md">
         <template v-if="props.variant === 'host'">
           <AvatarImage :src="buildUrl.userAvatar(props.invite.user.osuId)" />
-          <AvatarFallback class="rounded-md">{{ props.invite.user.username[0] }}</AvatarFallback>
         </template>
         <template v-else>
           <AvatarImage v-if="props.invite.tournament.logo" :src="props.invite.tournament.logo" />
-          <AvatarFallback class="rounded-md">
-            {{ props.invite.tournament.name[0] }}
-          </AvatarFallback>
         </template>
       </Avatar>
     </ItemMedia>

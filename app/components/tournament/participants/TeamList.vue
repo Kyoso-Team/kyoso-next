@@ -28,7 +28,6 @@ defineProps<{
         <div class="bg-card flex max-w-full items-center gap-2 rounded-md p-2">
           <Avatar class="size-9">
             <AvatarImage :src="buildUrl.userAvatar(member.osuId)" />
-            <AvatarFallback>{{ member.username[0] }}</AvatarFallback>
           </Avatar>
           <span
             :style="{
