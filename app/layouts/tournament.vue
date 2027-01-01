@@ -48,7 +48,7 @@ const items = [
   },
   {
     href: `/tournaments/${route.params.slug}/mappools/suggestions`,
-    label: "Suggestions",
+    label: "Mappools",
   },
 ];
 </script>

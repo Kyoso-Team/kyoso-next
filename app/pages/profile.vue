@@ -3,13 +3,15 @@ import { $fetch } from "#build/fetch";
 import { buildUrl } from "~/lib/utils";
 
 const { user } = useUserSession();
-const { data: badges } = useQuery({
+const { data: badges, refresh } = useQuery({
   key: () => ["badges", user.value!.osuId],
   query: () =>
     $fetch("/api/badges", {
       headers: useRequestHeaders(["cookie"]),
     }),
 });
+
+await refresh();
 </script>
 
 <template>
