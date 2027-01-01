@@ -1,0 +1,1 @@
+ALTER TABLE "tournament_mappool" ALTER COLUMN "mappool_slots" SET DATA TYPE jsonb USING to_jsonb("mappool_slots");

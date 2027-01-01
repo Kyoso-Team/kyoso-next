@@ -430,7 +430,7 @@ export const tournamentMappool = snakeCase.table("tournament_mappool", (t) => ({
     .integer()
     .notNull()
     .references(() => tournamentRounds.id),
-  mappoolSlots: t.jsonb().array().$type<{ name: string; count: number }>().notNull(),
+  mappoolSlots: t.jsonb().$type<{ name: string; count: number }[]>().notNull(),
   finalizedAt: t.timestamp(timestampConfig),
   releasedAt: t.timestamp(timestampConfig),
 }));

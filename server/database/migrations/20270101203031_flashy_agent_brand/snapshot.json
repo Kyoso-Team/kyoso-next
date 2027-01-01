@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "3ade08d3-8b48-42cd-911f-f36c77ee3a64",
+  "prevIds": [
+    "aed731f2-1a0e-43e2-a72a-634e6a68caae"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "tournament_mappool",
+        "mappool_slots"
+      ],
+      "writes": [
+        "s|colprop|public.tournament_mappool.mappool_slots.type",
+        "s|colprop|public.tournament_mappool.mappool_slots.default"
+      ],
+      "reads": [
+        "n|tbl|public.tournament_mappool",
+        "n|sch|public",
+        "n|col|public.tournament_mappool.mappool_slots"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"tournament_mappool\",\"mappool_slots\"]",
+      "set": {
+        "dimensions": 0
+      }
+    }
+  ]
+}
