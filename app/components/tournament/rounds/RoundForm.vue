@@ -1,27 +1,25 @@
 <script setup lang="ts">
 import {
-  FieldArray,
   Form,
   Field as FormField,
   getInput,
   insert,
-  move,
-  remove,
   reset,
+  setInput,
   useForm,
   useField,
-  useFieldArray,
   type SubmitHandler,
 } from "@formisch/vue";
+import { toast } from "vue-sonner";
 import {
   QUALIFIER_SEEDING_METHODS,
   TIEBREAKER_OPTIONS,
   tournamentRoundUpdateSchema,
   type TiebreakerOption,
-  type TournamentRoundConfig,
-  type TournamentRoundUpdate,
+  type TournamentRoundRow,
 } from "~~/shared/validation/tournament/rounds";
 
+import TiebreakerList from "~/components/tournament/rounds/TiebreakerList.vue";
 import { isInvalid } from "~/components/ui/field/utils";
 import {
   BEST_OF_OPTIONS,
@@ -32,22 +30,28 @@ import {
   GROUP_TIEBREAKER_LABEL_MAP,
   SEEDING_METHOD_LABEL_MAP,
 } from "~/lib/rounds";
+import { useRounds } from "~/mutations/rounds";
+import { apiErrorMessage } from "~/utils/api";
 
 const props = defineProps<{
-  initial?: { name: string; config: TournamentRoundConfig };
-  hasQualifierRound?: boolean;
+  round: TournamentRoundRow | null;
+  hasQualifierRound: boolean;
 }>();
 
 const emit = defineEmits<{
-  submit: [values: TournamentRoundUpdate];
+  close: [];
 }>();
+
+const { createRound, updateRound, deleteRound, isCreating, isUpdating, isDeleting } = useRounds();
+
+const isSaving = computed(() => isCreating.value || isUpdating.value || isDeleting.value);
 
 const form = useForm({
   schema: tournamentRoundUpdateSchema,
-  initialInput: props.initial
+  initialInput: props.round
     ? {
-        name: props.initial.name,
-        config: props.initial.config,
+        name: props.round.name,
+        config: props.round.config,
       }
     : { name: "", config: defaultConfigFor("bracket") },
   validate: "blur",
@@ -55,7 +59,11 @@ const form = useForm({
 });
 
 const typeField = useField(form, { path: ["config", "type"] });
-const tiebreakers = useFieldArray(form, { path: ["config", "tiebreakerPriority"] });
+const tiebreakerField = useField(form, { path: ["config", "tiebreakerPriority"] });
+
+const updateTiebreakers = (value: TiebreakerOption[]) => {
+  setInput(form, { path: ["config", "tiebreakerPriority"], input: value });
+};
 
 const qualifierRuns = useField(form, { path: ["config", "runCount"] });
 
@@ -73,22 +81,31 @@ watch(
   },
 );
 
-function moveTiebreaker(index: number, dir: -1 | 1) {
-  const target = index + dir;
-  if (target < 0 || target >= tiebreakers.items.length) return;
-  move(form, { path: ["config", "tiebreakerPriority"], from: index, to: target });
-}
-
-function removeTiebreaker(index: number) {
-  remove(form, { path: ["config", "tiebreakerPriority"], at: index });
-}
-
 function addTiebreaker(value: TiebreakerOption) {
   insert(form, { path: ["config", "tiebreakerPriority"], initialInput: value });
 }
 
 const submit: SubmitHandler<typeof tournamentRoundUpdateSchema> = async (values) => {
-  emit("submit", values);
+  try {
+    if (props.round) {
+      await updateRound(props.round.id, values);
+    } else {
+      await createRound(values);
+    }
+    emit("close");
+  } catch (error) {
+    toast.error(apiErrorMessage(error, "Round not saved. Check your changes and try again."));
+  }
+};
+
+const handleDelete = async () => {
+  if (!props.round) return;
+  try {
+    await deleteRound(props.round.id);
+    emit("close");
+  } catch (error) {
+    toast.error(apiErrorMessage(error, "Round could not be deleted. Try again."));
+  }
 };
 </script>
 
@@ -109,7 +126,7 @@ const submit: SubmitHandler<typeof tournamentRoundUpdateSchema> = async (values)
       </Field>
     </FormField>
 
-    <FormField v-if="!initial" :of="form" :path="['config', 'type']" v-slot="field">
+    <FormField v-if="!round" :of="form" :path="['config', 'type']" v-slot="field">
       <Field :data-invalid="isInvalid(field)">
         <FieldLabel :for="field.props.name">Type</FieldLabel>
         <Select :id="field.props.name" v-model="field.input" v-bind="field.props">
@@ -127,8 +144,8 @@ const submit: SubmitHandler<typeof tournamentRoundUpdateSchema> = async (values)
             </SelectItem>
           </SelectContent>
         </Select>
-        <FieldDescription v-if="typeField.input !== 'qualifiers'">
-          Only one qualifiers round is allowed per tournament.
+        <FieldDescription v-if="hasQualifierRound">
+          A qualifiers round is already set up for this tournament.
         </FieldDescription>
         <FieldError v-if="isInvalid(field)" :errors="field.errors ?? []" />
       </Field>
@@ -190,67 +207,39 @@ const submit: SubmitHandler<typeof tournamentRoundUpdateSchema> = async (values)
     <template v-if="typeField.input === 'groups'">
       <Field>
         <FieldLabel>Tiebreaker priority</FieldLabel>
-        <FieldDescription>Sorted by priority, highest first.</FieldDescription>
       </Field>
-      <FieldArray :of="form" :path="['config', 'tiebreakerPriority']" v-slot="fieldArray">
-        <div class="flex flex-col gap-1.5">
-          <div
-            v-for="(_, index) in fieldArray.items"
-            :key="index"
-            class="bg-card flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm"
+      <div class="flex flex-col gap-1.5">
+        <DnDProvider overlay-fit="source">
+          <TiebreakerList
+            :model-value="tiebreakerField.input ?? []"
+            @update:model-value="updateTiebreakers"
+          />
+        </DnDProvider>
+        <FormField :of="form" :path="['config', 'tiebreakerPriority']" v-slot="array">
+          <Select
+            :model-value="''"
+            @update:model-value="(value) => addTiebreaker(value as TiebreakerOption)"
           >
-            <span class="text-muted-foreground w-4 text-xs tabular-nums">{{ index + 1 }}.</span>
-            <FormField :of="form" :path="['config', 'tiebreakerPriority', index]" v-slot="item">
-              <span class="flex-1">{{ GROUP_TIEBREAKER_LABEL_MAP[item.input!] }}</span>
-            </FormField>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              :disabled="index === 0"
-              @click="moveTiebreaker(index, -1)"
-            >
-              <Icon name="fa7-solid:chevron-up" />
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              :disabled="index === fieldArray.items.length - 1"
-              @click="moveTiebreaker(index, 1)"
-            >
-              <Icon name="fa7-solid:chevron-down" />
-            </Button>
-            <Button type="button" variant="ghost" size="icon-sm" @click="removeTiebreaker(index)">
-              <Icon name="fa7-solid:close" />
-            </Button>
-          </div>
-          <FormField :of="form" :path="['config', 'tiebreakerPriority']" v-slot="array">
-            <Select
-              :model-value="''"
-              @update:model-value="(value) => addTiebreaker(value as TiebreakerOption)"
-            >
-              <SelectTrigger class="text-muted-foreground">
-                <SelectValue placeholder="Add tiebreaker…" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem
-                  v-for="tiebreaker in TIEBREAKER_OPTIONS"
-                  :key="tiebreaker"
-                  :value="tiebreaker"
-                  :disabled="(array.input ?? []).includes(tiebreaker)"
-                >
-                  {{ GROUP_TIEBREAKER_LABEL_MAP[tiebreaker] }}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </FormField>
-        </div>
-      </FieldArray>
+            <SelectTrigger class="text-muted-foreground w-full">
+              <SelectValue placeholder="Add tiebreaker…" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem
+                v-for="tiebreaker in TIEBREAKER_OPTIONS"
+                :key="tiebreaker"
+                :value="tiebreaker"
+                :disabled="(array.input ?? []).includes(tiebreaker)"
+              >
+                {{ GROUP_TIEBREAKER_LABEL_MAP[tiebreaker] }}
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </FormField>
+      </div>
     </template>
 
     <template v-if="typeField.input === 'qualifiers'">
-      <div class="grid grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <FormField :of="form" :path="['config', 'runCount']" v-slot="field">
           <Field :data-invalid="isInvalid(field)">
             <FieldLabel :for="field.props.name">Runs</FieldLabel>
@@ -272,7 +261,7 @@ const submit: SubmitHandler<typeof tournamentRoundUpdateSchema> = async (values)
           <Field :data-invalid="isInvalid(field)">
             <FieldLabel :for="field.props.name">Summarize runs as</FieldLabel>
             <Select
-              :disabled="(qualifierRuns.input ?? 0) > 1"
+              :disabled="(qualifierRuns.input ?? 0) <= 1"
               default-value="best"
               :id="field.props.name"
               v-model="field.input"
@@ -315,9 +304,22 @@ const submit: SubmitHandler<typeof tournamentRoundUpdateSchema> = async (values)
 
     <div class="flex items-center justify-between gap-2">
       <div>
-        <slot name="footer-left" />
+        <Button
+          v-if="round"
+          variant="ghost"
+          size="sm"
+          type="button"
+          class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+          :disabled="isSaving"
+          @click="handleDelete"
+        >
+          <Icon name="fa7-solid:trash-can" class="size-3.5" />
+          Delete
+        </Button>
       </div>
-      <Button type="submit">{{ "Save" }}</Button>
+      <Button type="submit" :disabled="isSaving">
+        {{ round ? "Save changes" : "Add round" }}
+      </Button>
     </div>
   </Form>
 </template>

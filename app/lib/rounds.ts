@@ -24,13 +24,10 @@ export const SEEDING_METHOD_LABEL_MAP: Record<QualifierSeedingMethod, string> = 
   zipfs_law: "Zipf's Law",
 };
 
-export const ROUND_TYPE_META: Record<
-  RoundType,
-  { label: string; badge: "default" | "secondary" | "outline"; icon: string }
-> = {
-  bracket: { label: "Bracket", badge: "default", icon: "fa7-solid:trophy" },
-  groups: { label: "Groups", badge: "secondary", icon: "fa7-solid:table-cells" },
-  qualifiers: { label: "Qualifiers", badge: "outline", icon: "fa7-solid:clipboard-list" },
+export const ROUND_TYPE_META: Record<RoundType, { label: string }> = {
+  bracket: { label: "Bracket" },
+  groups: { label: "Groups" },
+  qualifiers: { label: "Qualifiers" },
 };
 
 export const BEST_OF_OPTIONS = [7, 9, 11, 13] as const;
@@ -57,26 +54,36 @@ export function defaultConfigFor(type: RoundType): TournamentRoundConfig {
   }
 }
 
+const SUMMARIZE_RUNS_LABEL: Record<"best" | "average" | "sum", string> = {
+  best: "Best run",
+  average: "Average score",
+  sum: "Total score",
+};
+
+function plural(count: number, singular: string): string {
+  return `${count} ${singular}${count === 1 ? "" : "s"}`;
+}
+
 export function configSummary(config: TournamentRoundConfig): string[] {
   switch (config.type) {
     case "bracket":
       return [
         `Best of ${config.bestOf}`,
-        `${config.banCount} ban`,
-        ...(config.protectCount ? [`${config.protectCount} protect`] : []),
+        plural(config.banCount, "ban"),
+        ...(config.protectCount ? [plural(config.protectCount, "protect")] : []),
       ];
     case "groups":
       return [
         `Best of ${config.bestOf}`,
-        `${config.banCount} ban`,
-        ...(config.protectCount ? [`${config.protectCount} protect`] : []),
-        `${config.tiebreakerPriority.length} tiebreakers`,
+        plural(config.banCount, "ban"),
+        ...(config.protectCount ? [plural(config.protectCount, "protect")] : []),
+        plural(config.tiebreakerPriority.length, "tiebreaker"),
       ];
     case "qualifiers":
       return [
-        `${config.runCount} run${config.runCount !== 1 ? "s" : ""}`,
-        config.summarizeRunsAs,
-        config.seedingMethod.replaceAll("_", " "),
+        plural(config.runCount, "run"),
+        ...(config.runCount > 1 ? [SUMMARIZE_RUNS_LABEL[config.summarizeRunsAs]] : []),
+        SEEDING_METHOD_LABEL_MAP[config.seedingMethod],
       ];
   }
 }

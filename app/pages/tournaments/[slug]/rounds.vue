@@ -1,13 +1,8 @@
 <script setup lang="ts">
-import type {
-  TournamentRoundConfig,
-  TournamentRoundUpdate,
-  TournamentRoundRow,
-} from "~~/shared/validation/tournament/rounds";
+import type { TournamentRoundRow } from "~~/shared/validation/tournament/rounds";
 
 import RoundForm from "~/components/tournament/rounds/RoundForm.vue";
 import { configSummary, ROUND_TYPE_META } from "~/lib/rounds";
-import { useRounds } from "~/mutations/rounds";
 import { roundsQuery } from "~/queries/rounds";
 
 const route = useRoute("tournaments-slug");
@@ -16,140 +11,115 @@ const { data } = useQuery(() => roundsQuery({ slug: route.params.slug }));
 
 const rounds = computed(() => data.value);
 
-const hasQualifierRound = computed(() =>
-  rounds.value?.some((round) => round.config.type === "qualifiers"),
+const hasQualifierRound = computed(
+  () => rounds.value?.some((round) => round.config.type === "qualifiers") ?? false,
 );
 
-const { createRound, updateRound, deleteRound, isDeleting } = useRounds();
-
-const NODE_COLOR: Record<TournamentRoundConfig["type"], string> = {
-  qualifiers: "bg-amber-500 border-amber-500",
-  groups: "bg-blue-500 border-blue-500",
-  bracket: "bg-primary border-primary",
-};
-
 const dialogOpen = ref(false);
-const editing = ref<TournamentRoundRow | null>(null);
+const editingRound = ref<TournamentRoundRow | null>(null);
 
 const openCreate = () => {
-  editing.value = null;
+  editingRound.value = null;
   dialogOpen.value = true;
 };
 
 const openEdit = (round: TournamentRoundRow) => {
-  editing.value = round;
+  editingRound.value = round;
   dialogOpen.value = true;
-};
-
-const handleSubmit = async (values: TournamentRoundUpdate) => {
-  if (editing.value) {
-    await updateRound(editing.value.id, values);
-  } else {
-    await createRound(values);
-  }
-  dialogOpen.value = false;
-};
-
-const handleDelete = async () => {
-  if (!editing.value) return;
-  await deleteRound(editing.value.id);
-  dialogOpen.value = false;
 };
 </script>
 
 <template>
-  <div v-if="rounds">
-    <div class="mb-6 flex items-end justify-between">
-      <div>
-        <h1 class="text-2xl font-bold">Rounds</h1>
-        <p class="text-muted-foreground text-sm">Tournament round flow</p>
-      </div>
-      <Button size="sm" @click="openCreate">
-        <Icon name="fa7-solid:plus" class="size-3.5" />
-        Add round
-      </Button>
-    </div>
+  <div>
+    <h1 class="mb-6 text-2xl font-bold">Rounds</h1>
 
-    <div class="flex max-w-2xl flex-col py-2">
+    <div v-if="rounds" class="flex max-w-2xl flex-col">
       <div v-for="(round, index) in rounds" :key="round.id" class="flex gap-4">
-        <div class="flex w-4 flex-col items-center">
+        <div class="flex w-4 shrink-0 flex-col items-center" aria-hidden="true">
+          <div class="bg-border w-px flex-1" :class="{ invisible: index === 0 }" />
           <div
-            class="z-10 mt-4 size-3 shrink-0 rounded-full border-2"
-            :class="NODE_COLOR[round.config.type]"
+            class="border-muted-foreground/50 bg-card my-2 size-2.5 shrink-0 rounded-full border-2"
           />
-          <div v-if="index < rounds.length - 1" class="bg-border w-px flex-1" />
+          <div class="bg-border w-px flex-1" />
         </div>
-        <Card class="mb-3 flex-1">
-          <CardContent class="flex items-center justify-between gap-3 px-4">
-            <div class="flex flex-col gap-1.5">
-              <div class="flex items-center gap-2">
+
+        <div class="min-w-0 flex-1 py-1.5">
+          <button
+            type="button"
+            class="bg-card hover:bg-muted/40 focus-visible:ring-ring flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            :aria-label="`Edit ${round.name}`"
+            @click="openEdit(round)"
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="font-medium">{{ round.name }}</span>
-                <Badge :variant="ROUND_TYPE_META[round.config.type].badge">
+                <Badge
+                  v-if="
+                    round.name.trim().toLowerCase() !==
+                    ROUND_TYPE_META[round.config.type].label.toLowerCase()
+                  "
+                  variant="secondary"
+                >
                   {{ ROUND_TYPE_META[round.config.type].label }}
                 </Badge>
-                <Icon
-                  v-if="round.config.type === 'qualifiers'"
-                  name="fa7-solid:lock"
-                  class="text-muted-foreground size-3.5"
-                />
               </div>
-              <div class="text-muted-foreground flex flex-wrap gap-1.5 text-xs">
-                <span class="capitalize">
-                  {{ configSummary(round.config).join(" • ") }}
-                </span>
-              </div>
+              <p class="text-muted-foreground mt-1 text-xs">
+                {{ configSummary(round.config).join(" · ") }}
+              </p>
             </div>
-            <Button variant="ghost" size="icon-sm" @click="openEdit(round)" title="Edit round">
-              <Icon size="16" name="fa7-solid:gear" />
-            </Button>
-          </CardContent>
-        </Card>
+            <Icon name="fa7-solid:pen" class="text-muted-foreground size-3.5 shrink-0" />
+          </button>
+        </div>
       </div>
 
-      <div class="flex gap-4">
-        <div class="flex w-4 flex-col items-center">
-          <div
-            class="border-muted-foreground/50 mt-4 size-3 shrink-0 rounded-full border-2 border-dashed"
-          />
+      <div v-if="rounds.length > 0" class="flex gap-4">
+        <div class="flex w-4 shrink-0 flex-col items-center" aria-hidden="true">
+          <div class="bg-border w-px flex-1" />
+          <div class="border-muted-foreground/30 my-2 size-2.5 shrink-0 rounded-full border-2" />
+          <div class="w-px flex-1" />
         </div>
-        <button
-          type="button"
-          class="text-muted-foreground hover:bg-muted/30 flex-1 rounded-lg border border-dashed py-3 text-sm transition-colors"
-          @click="openCreate"
-        >
-          <Icon name="fa7-solid:plus" class="mr-1 size-3" />
-          Add round
-        </button>
+
+        <div class="min-w-0 flex-1 py-1.5">
+          <button
+            type="button"
+            class="hover:bg-muted/40 text-muted-foreground hover:text-foreground focus-visible:ring-ring flex w-full items-center gap-2 rounded-xl border border-dashed px-4 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            @click="openCreate"
+          >
+            <Icon name="fa7-solid:plus" class="size-3.5" />
+            Add round
+          </button>
+        </div>
       </div>
+
+      <button
+        v-else
+        type="button"
+        class="hover:bg-muted/40 text-muted-foreground hover:text-foreground focus-visible:ring-ring flex w-full items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-8 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        @click="openCreate"
+      >
+        <Icon name="fa7-solid:plus" class="size-3.5" />
+        Add first round
+      </button>
+    </div>
+
+    <div v-else class="flex max-w-2xl flex-col gap-3" aria-label="Loading rounds">
+      <Skeleton v-for="i in 3" :key="i" class="h-20 w-full rounded-xl" />
     </div>
 
     <Dialog v-model:open="dialogOpen">
       <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{{ editing ? `Edit ${editing.name}` : "Add round" }}</DialogTitle>
-          <DialogDescription>
-            {{ editing ? "Change the round's configuration." : "Configure a new round." }}
+        <DialogHeader class="text-left">
+          <DialogTitle>{{ editingRound ? "Edit round" : "Add round" }}</DialogTitle>
+          <DialogDescription class="sr-only">
+            {{ editingRound ? `Edit ${editingRound.name}` : "Add a tournament round" }}
           </DialogDescription>
         </DialogHeader>
         <RoundForm
-          :key="editing?.id ?? 'new'"
-          :initial="editing ?? undefined"
-          :hasQualifierRound="hasQualifierRound"
-          @submit="handleSubmit"
-        >
-          <template v-if="editing" #footer-left>
-            <Button
-              variant="destructive"
-              size="sm"
-              type="button"
-              :disabled="isDeleting"
-              @click="handleDelete"
-            >
-              <Icon name="lucide:trash-2" />
-              Delete
-            </Button>
-          </template>
-        </RoundForm>
+          :key="editingRound?.id ?? 'new'"
+          :round="editingRound"
+          :has-qualifier-round="hasQualifierRound"
+          @close="dialogOpen = false"
+        />
       </DialogContent>
     </Dialog>
   </div>
